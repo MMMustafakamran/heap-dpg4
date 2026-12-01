@@ -27,6 +27,6 @@ Docs QA harness for CopilotKit + Deep Agents (Python) (react-native): https://do
   - **8323**: Deep Agents server (langgraph dev, backend/langgraph.json)
   - **8329**: emulator screen mirror (recorder frontendUrl)
 - Keys: `OPENAI_API_KEY`. Names in `.env.example`; values in gitignored env files locally and GitHub secrets in CI. Never print or commit them.
-- Built in fast mode (2026-12-01): no local probe yet; statuses anchored on the team doc, every page `probed: false` until the first CI run.
+- Built 2026-12-01 without a local probe: every page is `probed: false` until its first CI run.
 - Start everything: `bash start-all.sh`. Recorder: `autorecorder/` (`npm run record -- --pages=<id>`, `doctor`); `autorecorder/core/` is generated, never edited here.
 - `assignment.json` is the single record per page: status, findings, clip and Loom link, and for a finding clip its doc evidence, Notepad note and level (`finding`).
