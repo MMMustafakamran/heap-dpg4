@@ -804,12 +804,10 @@
    "child": false,
    "docPath": "multi-agent/subagents",
    "reachable": "sidebar",
-   "status": "❌",
-   "findings": [
-    18
-   ],
+   "status": "N/A",
+   "findings": [],
    "notes": [
-    "Issue: no Deep Agents code on the page."
+    "Note: page says \"Not available for Langchain DeepAgents yet\"."
    ],
    "block": null,
    "review": {
@@ -819,27 +817,7 @@
    },
    "added": "2026-12-01",
    "probed": false,
-   "links": [
-    {
-     "text": null,
-     "clip": "DEEPAGENTS-rn-18-SubAgents",
-     "loom": null,
-     "narration": "narration/scripts/DEEPAGENTS-rn-18-SubAgents.json"
-    }
-   ],
-   "finding": {
-    "level": 2,
-    "evidence": [
-     {
-      "text": "Not available for Langchain DeepAgents yet.",
-      "caption": "No Deep Agents sub-agents code (FINDINGS.md #18)"
-     }
-    ],
-    "note": [
-     "page should show sub-agents for deep agents",
-     "its marked not available, no code"
-    ]
-   }
+   "links": []
   },
   {
    "id": "runtime-server-adapter",

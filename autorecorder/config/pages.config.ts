@@ -10,7 +10,9 @@
 import { definePages } from '../core/types';
 
 /** Registered but not recorded, with the reason printed on every run. */
-export const SKIP_RECORDING: Record<string, string> = {};
+export const SKIP_RECORDING: Record<string, string> = {
+  "subagents": "page says \"Not available for Langchain DeepAgents yet\".",
+};
 
 export const PAGES = definePages([
   {

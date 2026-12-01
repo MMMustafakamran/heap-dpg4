@@ -100,6 +100,4 @@ Stack: `@copilotkit/react-native` 1.90.2, `@copilotkit/runtime` 1.90.2, `@ag-ui/
 
 ### [Sub-agents](https://docs.copilotkit.ai/react-native/deepagents/multi-agent/subagents)
 
-**Dev blockers**
-
-**#18** Already reported (no code). The page says "Not available for Langchain DeepAgents yet." and gives no Deep Agents sub-agents code.
+**#18** N/A: the page says "Not available for Langchain DeepAgents yet." and gives no Deep Agents code. Not tested, no clip.
