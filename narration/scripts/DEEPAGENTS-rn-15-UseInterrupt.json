@@ -1,0 +1,21 @@
+{
+ "clip": "DEEPAGENTS-rn-15-UseInterrupt",
+ "segments": [
+  {
+   "at": "doc",
+   "text": "Ok so this is the pausing the agent for input page for Deep Agents on React Native, and I'm reporting a problem on this page."
+  },
+  {
+   "at": "ide",
+   "text": "This is my project, I've implemented the exact code from the doc."
+  },
+  {
+   "at": "demo",
+   "text": "Moving on to the demo. The picker should book a call and the agent should confirm the time, but uh, the slot just gets saved as the agent's name."
+  },
+  {
+   "at": "+",
+   "text": "So yeah, kindly look into this."
+  }
+ ]
+}

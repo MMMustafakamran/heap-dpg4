@@ -1,0 +1,21 @@
+{
+ "clip": "DEEPAGENTS-rn-14-HumanInTheLoop",
+ "segments": [
+  {
+   "at": "doc",
+   "text": "Ok so this is the HITL overview page for Deep Agents on React Native, and I'm reporting a small issue on this page."
+  },
+  {
+   "at": "ide",
+   "text": "This is my project, I've implemented the exact code from the doc."
+  },
+  {
+   "at": "demo",
+   "text": "Moving on to the demo. The main part works with use human in the loop, but the use interrupt example on the page is web React code."
+  },
+  {
+   "at": "+",
+   "text": "Kindly take a look at that."
+  }
+ ]
+}

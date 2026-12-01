@@ -1,0 +1,123 @@
+# Hashes of earlier core versions that sync.sh may overwrite ("<hash16>  <path>", LF-normalised sha256).
+# Append the old hashes here whenever qa-kit/recorder/core changes, so repos holding that version update cleanly.
+# pre-timeline-v2 core (Antigravity-react/-vue, LangGraph-vue before 2026-11-08)
+e0a0a636dd3affb7  actions.ts
+08a138e8b7ebd46e  cli/audio.ts
+b8cb1edc651d0440  cli/cast.ts
+e19afa43814cda49  cli/distribute.ts
+be262c8c0c9bd64a  cli/driver.ts
+2957f9860762761c  cli/finding.ts
+81491d92673f7824  cli/flow.ts
+4a7b644ca1ef19c0  cli/redact.ts
+c8b92704c1e476f7  cli/screen.ts
+49651b4170902c6c  cli/service.ts
+379d708dd90fa26e  cli/session.ts
+532709e429bb55b7  cli/terminal.ts
+fa25a754c9182c10  cli/versions.ts
+bd3554f62497cbc8  console-capture.ts
+53a56b13cabe0934  diagnostics.ts
+a82bef01641c7ce9  doctor.ts
+a8be673b657e71c2  engine.ts
+c7778c541eda201d  failure-evidence.ts
+930a02a744396319  ide/generator.ts
+1558c8ec248df353  overlays/alert-dialog.ts
+a3141911df7043c0  overlays/cursor.ts
+aa9fff385bba0465  overlays/human.ts
+193ad9f5d5fb4c6b  overlays/notepad.ts
+0d8ddfb3f17a16f6  overlays/taskbar.ts
+6398552569c74596  prewarm.ts
+0ef50b448785aeb8  select.ts
+61484618486feeb6  timeline.ts
+ba4e52b004b4fa04  timeouts.ts
+714292cd691a7baf  types.ts
+524cafa17d36a91d  versions.ts
+# before the real failure terminal (2026-11-08)
+379d708dd90fa26e  cli/session.ts
+532709e429bb55b7  cli/terminal.ts
+a82bef01641c7ce9  doctor.ts
+04adc0c13cff7142  engine.ts
+c7778c541eda201d  failure-evidence.ts
+4927b02c1ada9611  failure-evidence.ts
+# 2026-11-08: before docOnlyAction + "rendered nothing" grep (LangGraph-react finding clips)
+8a634766e19d4643  engine.ts
+bb845b1de4e85b04  failure-terminal.ts
+714292cd691a7baf  types.ts
+# before dismissNextIssues waited for the pill to settle (2026-11-09)
+bf1d3752495e08f8  engine.ts
+# before 2026-11-09 repaint/surface/per-take-logs fix
+0b1eac95a55dfc61  actions.ts
+a20cb777a65102ec  engine.ts
+f7781a5e372e9d32  failure-terminal.ts
+a90e6c15a2bb65d0  timeline.ts
+# 2026-11-09 intermediate (named helpers in evaluate)
+375c28297f0e5fad  actions.ts
+5f3e3efbb3117daf  timeline.ts
+# 2026-11-17 evidence mark after scroll, clear stale selection
+068eccc8224fc093  doc-evidence.ts
+# 2026-11-17 no generic doc-code drag on evidence clips
+51d6e0658a5b2dfa  engine.ts
+# doctor.ts before the Angular route-check skip (2026-11-18)
+f0507d947a0222fa  doctor.ts
+a81d07b94e712282  engine.ts
+71de5852d2a65d8a  types.ts
+7a4c96cbe31c7307  doc-evidence.ts
+# before the auto VERSIONS.md IDE tab (2026-11-24)
+d4c8d7ebd60baa5e  engine.ts
+8473a180a317d262  ide/generator.ts
+# before key-moment step/ui log, ADDED blocks, expectUi (2026-11-25)
+ecdccd69156db179  actions.ts
+a83be1bdf5fa34bd  engine.ts
+9bdc0e81cb08d76f  timeline.ts
+10dd813d5e3176d3  types.ts
+ff299a7d49cc27a8  ide/generator.ts
+c4fc52975ae593f1  overlays/cursor.ts
+6eacd21cc8bcf864  voice.ts
+# 2026-11-25 first key-moment version (f074c49)
+9d5cd92477241a80  ui-log.ts
+36b42a55f2cde7d1  overlays/cursor.ts
+9fdf8f175d8e1d1f  actions.ts
+1e0f3f5aedc15b9e  engine.ts
+042a4bb758545743  timeline.ts
+f755c04b29da86db  code-tags.ts
+1e0f3f5aedc15b9e  engine.ts
+67332d4681cc751a  ui-log.ts
+3365a8f9e36b6bb3  voice.ts
+# master core before tier-1 humanize port (2026-11-27)
+53fb59fed8dd9df5  actions.ts
+08a138e8b7ebd46e  cli/audio.ts
+b8cb1edc651d0440  cli/cast.ts
+e19afa43814cda49  cli/distribute.ts
+be262c8c0c9bd64a  cli/driver.ts
+2957f9860762761c  cli/finding.ts
+81491d92673f7824  cli/flow.ts
+4a7b644ca1ef19c0  cli/redact.ts
+c8b92704c1e476f7  cli/screen.ts
+49651b4170902c6c  cli/service.ts
+f0420eed54ba3ea1  cli/session.ts
+3e2e7709a3cbf314  cli/terminal.ts
+fa25a754c9182c10  cli/versions.ts
+beed893d815a94bf  code-tags.ts
+bd3554f62497cbc8  console-capture.ts
+53a56b13cabe0934  diagnostics.ts
+27f085b509a43eef  doc-evidence.ts
+9ea57b4db78e5ea2  doctor.ts
+021b2bc8ec77c24d  engine.ts
+273910318ac0adae  failure-evidence.ts
+c00cd3072d32ddec  failure-terminal.ts
+5fb4326b213528cf  fast.ts
+ff299a7d49cc27a8  ide/generator.ts
+1558c8ec248df353  overlays/alert-dialog.ts
+225f657695a2f835  overlays/cursor.ts
+667bce08c3cee662  overlays/human.ts
+9091daec70b45fc1  overlays/note-style.ts
+5a5c53c0ed5ec775  overlays/notepad.ts
+7e4312cc85678305  overlays/taskbar.ts
+6398552569c74596  prewarm.ts
+0ef50b448785aeb8  select.ts
+042a4bb758545743  timeline.ts
+ba4e52b004b4fa04  timeouts.ts
+ea826287c58aa8b4  types.ts
+af118989897733e6  ui-log.ts
+524cafa17d36a91d  versions.ts
+c03fd3e6f9a2b6bd  voice.ts
+5d4d08623fbf6719  doc-evidence.ts

@@ -1,0 +1,127 @@
+{
+ "root": "react-native/deepagents",
+ "pages": {
+  "/react-native/deepagents": [
+   "/react-native/deepagents/backend/copilot-runtime",
+   "/react-native/deepagents/build-with-agents",
+   "/react-native/deepagents/cli",
+   "/react-native/deepagents/inspector"
+  ],
+  "/react-native/deepagents/frontend-tools": [
+   "/react-native/deepagents/generative-ui/tool-based",
+   "/react-native/deepagents/generative-ui/tool-rendering",
+   "/react-native/deepagents/human-in-the-loop",
+   "/react-native/deepagents/quickstart"
+  ],
+  "/react-native/deepagents/generative-ui": [
+   "/react-native/deepagents/custom-look-and-feel/headless-ui",
+   "/react-native/deepagents/generative-ui/state-rendering",
+   "/react-native/deepagents/generative-ui/tool-based",
+   "/react-native/deepagents/generative-ui/tool-rendering",
+   "/react-native/deepagents/human-in-the-loop"
+  ],
+  "/react-native/deepagents/webmcp": [
+   "/react-native/deepagents/frontend-tools"
+  ],
+  "/react-native/deepagents/multi-agent/subagents": [
+   "/react-native/deepagents/shared-state",
+   "/react-native/deepagents/shared-state/streaming"
+  ],
+  "/react-native/deepagents/prebuilt-components": [
+   "/react-native/deepagents/custom-look-and-feel/headless-ui",
+   "/react-native/deepagents/human-in-the-loop/useInterrupt",
+   "/react-native/deepagents/multimodal-attachments",
+   "/react-native/deepagents/quickstart"
+  ],
+  "/react-native/deepagents/multimodal-attachments": [],
+  "/react-native/deepagents/custom-look-and-feel/markdown": [
+   "/react-native/deepagents/generative-ui/tool-rendering",
+   "/react-native/deepagents/quickstart"
+  ],
+  "/react-native/deepagents/custom-look-and-feel/headless-ui": [
+   "/react-native/deepagents/custom-look-and-feel/markdown",
+   "/react-native/deepagents/generative-ui/tool-rendering",
+   "/react-native/deepagents/human-in-the-loop/headless",
+   "/react-native/deepagents/prebuilt-components",
+   "/react-native/deepagents/programmatic-control",
+   "/react-native/deepagents/quickstart"
+  ],
+  "/react-native/deepagents/generative-ui/tool-based": [
+   "/react-native/deepagents/custom-look-and-feel/headless-ui",
+   "/react-native/deepagents/generative-ui/tool-rendering",
+   "/react-native/deepagents/human-in-the-loop"
+  ],
+  "/react-native/deepagents/generative-ui/tool-rendering": [
+   "/react-native/deepagents/custom-look-and-feel/headless-ui",
+   "/react-native/deepagents/frontend-tools"
+  ],
+  "/react-native/deepagents/generative-ui/state-rendering": [
+   "/react-native/deepagents/custom-look-and-feel/headless-ui",
+   "/react-native/deepagents/shared-state",
+   "/react-native/deepagents/shared-state/streaming"
+  ],
+  "/react-native/deepagents/shared-state": [
+   "/react-native/deepagents/programmatic-control",
+   "/react-native/deepagents/shared-state/agent-readonly",
+   "/react-native/deepagents/shared-state/rendering-in-app",
+   "/react-native/deepagents/shared-state/streaming"
+  ],
+  "/react-native/deepagents/shared-state/rendering-in-app": [
+   "/react-native/deepagents/shared-state",
+   "/react-native/deepagents/shared-state/agent-readonly",
+   "/react-native/deepagents/shared-state/streaming"
+  ],
+  "/react-native/deepagents/shared-state/streaming": [
+   "/react-native/deepagents/shared-state"
+  ],
+  "/react-native/deepagents/shared-state/agent-readonly": [
+   "/react-native/deepagents/shared-state",
+   "/react-native/deepagents/shared-state/streaming"
+  ],
+  "/react-native/deepagents/human-in-the-loop": [
+   "/react-native/deepagents/custom-look-and-feel/headless-ui",
+   "/react-native/deepagents/human-in-the-loop/headless",
+   "/react-native/deepagents/human-in-the-loop/useInterrupt"
+  ],
+  "/react-native/deepagents/human-in-the-loop/useInterrupt": [
+   "/react-native/deepagents/human-in-the-loop",
+   "/react-native/deepagents/human-in-the-loop/headless"
+  ],
+  "/react-native/deepagents/human-in-the-loop/headless": [
+   "/react-native/deepagents/human-in-the-loop",
+   "/react-native/deepagents/human-in-the-loop/useInterrupt",
+   "/react-native/deepagents/programmatic-control"
+  ],
+  "/react-native/deepagents/human-in-the-loop/governed-actions": [
+   "/react-native/deepagents/custom-look-and-feel/headless-ui",
+   "/react-native/deepagents/frontend-tools",
+   "/react-native/deepagents/human-in-the-loop",
+   "/react-native/deepagents/human-in-the-loop/useInterrupt"
+  ],
+  "/react-native/deepagents/inspector": [
+   "/react-native/deepagents/AG-UI-Streams",
+   "/react-native/deepagents/agent-config",
+   "/react-native/deepagents/agentic-protocols/ag-ui",
+   "/react-native/deepagents/backend/copilot-runtime",
+   "/react-native/deepagents/backend/runtime-endpoints",
+   "/react-native/deepagents/frontend-tools",
+   "/react-native/deepagents/intelligence/overview",
+   "/react-native/deepagents/intelligence/quickstart",
+   "/react-native/deepagents/learning",
+   "/react-native/deepagents/quickstart",
+   "/react-native/deepagents/shared-state",
+   "/react-native/deepagents/shared-state/agent-readonly",
+   "/react-native/deepagents/troubleshooting/debug-mode",
+   "/react-native/deepagents/vs-code-extension"
+  ],
+  "/react-native/deepagents/vs-code-extension": [
+   "/react-native/deepagents/troubleshooting/event-inspector"
+  ],
+  "/react-native/deepagents/runtime-server-adapter": [
+   "/react-native/deepagents/intelligence/quickstart"
+  ],
+  "/react-native/deepagents/community-frameworks": [],
+  "/react-native/deepagents/build-with-agents": [],
+  "/react-native/deepagents/telemetry": []
+ }
+}

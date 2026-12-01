@@ -1,0 +1,21 @@
+{
+ "clip": "DEEPAGENTS-rn-01-Quickstart",
+ "segments": [
+  {
+   "at": "doc",
+   "text": "Ok so this is the quickstart for Deep Agents on React Native, and I'm reporting a small issue on this page."
+  },
+  {
+   "at": "ide",
+   "text": "This is my project, I've implemented the exact code from the doc."
+  },
+  {
+   "at": "demo",
+   "text": "Moving on to the demo. The chat does reply, but it's the built-in agent answering, there's no Deep Agents setup on the page."
+  },
+  {
+   "at": "+",
+   "text": "So kindly look into it."
+  }
+ ]
+}

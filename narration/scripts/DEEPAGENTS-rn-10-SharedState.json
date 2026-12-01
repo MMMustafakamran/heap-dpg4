@@ -1,0 +1,21 @@
+{
+ "clip": "DEEPAGENTS-rn-10-SharedState",
+ "segments": [
+  {
+   "at": "doc",
+   "text": "Ok so this is the shared state page for Deep Agents on React Native, and I'm reporting a problem on this page."
+  },
+  {
+   "at": "ide",
+   "text": "This is my project, I've implemented the exact code from the doc."
+  },
+  {
+   "at": "demo",
+   "text": "Moving on to the demo. The agent should write notes into the notes card, but it only answers in the chat and the card stays empty."
+  },
+  {
+   "at": "+",
+   "text": "Kindly check this one."
+  }
+ ]
+}

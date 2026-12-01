@@ -1,0 +1,21 @@
+{
+ "clip": "DEEPAGENTS-rn-16-HeadlessInterrupts",
+ "segments": [
+  {
+   "at": "doc",
+   "text": "Ok so this is the headless interrupts page for Deep Agents on React Native, and I'm reporting a problem on this page."
+  },
+  {
+   "at": "ide",
+   "text": "This is my project, I've implemented the exact code from the doc."
+  },
+  {
+   "at": "demo",
+   "text": "Moving on to the demo. The slot buttons should book a call, but the page gives no backend for this agent, so umm, it doesn't work as written."
+  },
+  {
+   "at": "+",
+   "text": "Please fix this one."
+  }
+ ]
+}

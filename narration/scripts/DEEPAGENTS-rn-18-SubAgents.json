@@ -1,0 +1,13 @@
+{
+ "clip": "DEEPAGENTS-rn-18-SubAgents",
+ "segments": [
+  {
+   "at": "doc",
+   "text": "Ok so this is the sub-agents page for Deep Agents on React Native, and I'm reporting a problem on this page. It says it's not available for Deep Agents yet, so there's no code here at all."
+  },
+  {
+   "at": "+",
+   "text": "So yeah, kindly add the Deep Agents code here."
+  }
+ ]
+}

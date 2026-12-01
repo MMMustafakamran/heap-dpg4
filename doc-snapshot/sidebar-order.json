@@ -1,0 +1,583 @@
+{
+ "root": "react-native/deepagents",
+ "savedAt": "2026-11-30",
+ "pages": [
+  {
+   "url": "/react-native/deepagents",
+   "name": "Quickstart",
+   "group": []
+  },
+  {
+   "url": "/react-native/deepagents/build-with-agents",
+   "name": "Build with agents",
+   "group": []
+  },
+  {
+   "url": "/react-native/deepagents/intelligence/overview",
+   "name": "Intelligence",
+   "group": []
+  },
+  {
+   "url": "/react-native/deepagents/prebuilt-components",
+   "name": "Prebuilt Components",
+   "group": [
+    "Basics",
+    "Chat"
+   ]
+  },
+  {
+   "url": "/react-native/deepagents/custom-look-and-feel/markdown",
+   "name": "Markdown Rendering",
+   "group": [
+    "Basics",
+    "Chat",
+    "Custom Look and Feel"
+   ]
+  },
+  {
+   "url": "/react-native/deepagents/custom-look-and-feel/headless-ui",
+   "name": "Headless UI",
+   "group": [
+    "Basics",
+    "Chat",
+    "Custom Look and Feel"
+   ]
+  },
+  {
+   "url": "/react-native/deepagents/multimodal-attachments",
+   "name": "Multimodal Attachments",
+   "group": [
+    "Basics",
+    "Chat"
+   ]
+  },
+  {
+   "url": "/react-native/deepagents/frontend-tools",
+   "name": "Frontend Tools",
+   "group": [
+    "Basics"
+   ]
+  },
+  {
+   "url": "/react-native/deepagents/generative-ui",
+   "name": "Overview",
+   "group": [
+    "Generative UI"
+   ]
+  },
+  {
+   "url": "/react-native/deepagents/generative-ui/tool-based",
+   "name": "Components as Tools",
+   "group": [
+    "Generative UI",
+    "Controlled"
+   ]
+  },
+  {
+   "url": "/react-native/deepagents/generative-ui/tool-rendering",
+   "name": "Tool Call Rendering",
+   "group": [
+    "Generative UI",
+    "Controlled"
+   ]
+  },
+  {
+   "url": "/react-native/deepagents/generative-ui/state-rendering",
+   "name": "State Rendering",
+   "group": [
+    "Generative UI",
+    "Controlled"
+   ]
+  },
+  {
+   "url": "/react-native/deepagents/shared-state",
+   "name": "Shared State",
+   "group": [
+    "Interactivity",
+    "Shared state"
+   ]
+  },
+  {
+   "url": "/react-native/deepagents/shared-state/rendering-in-app",
+   "name": "Render agent state in your app",
+   "group": [
+    "Interactivity",
+    "Shared state"
+   ]
+  },
+  {
+   "url": "/react-native/deepagents/shared-state/streaming",
+   "name": "State Streaming",
+   "group": [
+    "Interactivity",
+    "Shared state"
+   ]
+  },
+  {
+   "url": "/react-native/deepagents/shared-state/agent-readonly",
+   "name": "Agent Read-Only Context",
+   "group": [
+    "Interactivity",
+    "Shared state"
+   ]
+  },
+  {
+   "url": "/react-native/deepagents/human-in-the-loop",
+   "name": "HITL Overview",
+   "group": [
+    "Interactivity",
+    "Human-in-the-loop"
+   ]
+  },
+  {
+   "url": "/react-native/deepagents/human-in-the-loop/useInterrupt",
+   "name": "Pausing the Agent for Input",
+   "group": [
+    "Interactivity",
+    "Human-in-the-loop"
+   ]
+  },
+  {
+   "url": "/react-native/deepagents/human-in-the-loop/headless",
+   "name": "Headless Interrupts",
+   "group": [
+    "Interactivity",
+    "Human-in-the-loop"
+   ]
+  },
+  {
+   "url": "/react-native/deepagents/human-in-the-loop/governed-actions",
+   "name": "Governed Action Approval UI",
+   "group": [
+    "Interactivity",
+    "Human-in-the-loop"
+   ]
+  },
+  {
+   "url": "/react-native/deepagents/webmcp",
+   "name": "WebMCP",
+   "group": [
+    "Interactivity"
+   ]
+  },
+  {
+   "url": "/react-native/deepagents/multi-agent/subagents",
+   "name": "Sub-agents",
+   "group": [
+    "Agent capabilities"
+   ]
+  },
+  {
+   "url": "/react-native/deepagents/intelligence/quickstart",
+   "name": "Quickstart",
+   "group": [
+    "Intelligence",
+    "Get started"
+   ]
+  },
+  {
+   "url": "/react-native/deepagents/intelligence/intelligence-platform",
+   "name": "Architecture",
+   "group": [
+    "Intelligence",
+    "Get started"
+   ]
+  },
+  {
+   "url": "/react-native/deepagents/intelligence/plans",
+   "name": "Plans",
+   "group": [
+    "Intelligence",
+    "Get started"
+   ]
+  },
+  {
+   "url": "/react-native/deepagents/AG-UI-Streams",
+   "name": "Overview",
+   "group": [
+    "Intelligence",
+    "Features",
+    "AG-UI Streams"
+   ]
+  },
+  {
+   "url": "/react-native/deepagents/intelligence/bring-your-own-thread-system",
+   "name": "Bring your own thread system",
+   "group": [
+    "Intelligence",
+    "Features",
+    "AG-UI Streams"
+   ]
+  },
+  {
+   "url": "/react-native/deepagents/intelligence/server-side-runs",
+   "name": "Server-side runs",
+   "group": [
+    "Intelligence",
+    "Features",
+    "AG-UI Streams"
+   ]
+  },
+  {
+   "url": "/react-native/deepagents/threads-import",
+   "name": "Add to Existing Threads",
+   "group": [
+    "Intelligence",
+    "Features",
+    "AG-UI Streams"
+   ]
+  },
+  {
+   "url": "/react-native/deepagents/intelligence/threads-explained",
+   "name": "Streams & Framework Threads",
+   "group": [
+    "Intelligence",
+    "Features",
+    "AG-UI Streams"
+   ]
+  },
+  {
+   "url": "/react-native/deepagents/learning",
+   "name": "Overview",
+   "group": [
+    "Intelligence",
+    "Features",
+    "Automatic Learning"
+   ]
+  },
+  {
+   "url": "/react-native/deepagents/intelligence/learned-skills",
+   "name": "Skill delivery",
+   "group": [
+    "Intelligence",
+    "Features",
+    "Automatic Learning"
+   ]
+  },
+  {
+   "url": "/react-native/deepagents/intelligence/memories",
+   "name": "User Memories",
+   "group": [
+    "Intelligence",
+    "Features"
+   ]
+  },
+  {
+   "url": "/react-native/deepagents/intelligence/trajectories",
+   "name": "Overview",
+   "group": [
+    "Intelligence",
+    "Features",
+    "Trajectories"
+   ]
+  },
+  {
+   "url": "/react-native/deepagents/intelligence/captured-data",
+   "name": "Captured data",
+   "group": [
+    "Intelligence",
+    "Features",
+    "Trajectories"
+   ]
+  },
+  {
+   "url": "/react-native/deepagents/intelligence/trajectories-reference",
+   "name": "API reference",
+   "group": [
+    "Intelligence",
+    "Features",
+    "Trajectories"
+   ]
+  },
+  {
+   "url": "/react-native/deepagents/intelligence/standalone-collector",
+   "name": "Standalone collector",
+   "group": [
+    "Intelligence",
+    "Features"
+   ]
+  },
+  {
+   "url": "/react-native/deepagents/intelligence/analytics",
+   "name": "Product Analytics",
+   "group": [
+    "Intelligence",
+    "Features"
+   ]
+  },
+  {
+   "url": "/react-native/deepagents/intelligence/channels",
+   "name": "Channels",
+   "group": [
+    "Intelligence",
+    "Features"
+   ]
+  },
+  {
+   "url": "/react-native/deepagents/intelligence/managed-intelligence-platform",
+   "name": "Cloud-hosted",
+   "group": [
+    "Intelligence",
+    "Hosting"
+   ]
+  },
+  {
+   "url": "/react-native/deepagents/intelligence/self-hosting",
+   "name": "Self-hosted",
+   "group": [
+    "Intelligence",
+    "Hosting"
+   ]
+  },
+  {
+   "url": "/react-native/deepagents/intelligence/self-hosting-ecs",
+   "name": "AWS ECS/Fargate",
+   "group": [
+    "Intelligence",
+    "Hosting"
+   ]
+  },
+  {
+   "url": "/react-native/deepagents/intelligence/self-hosting-local",
+   "name": "Local evaluation",
+   "group": [
+    "Intelligence",
+    "Hosting"
+   ]
+  },
+  {
+   "url": "/react-native/deepagents/backend/copilot-runtime",
+   "name": "Copilot Runtime",
+   "group": [
+    "Backend",
+    "Runtime"
+   ]
+  },
+  {
+   "url": "/react-native/deepagents/backend/runtime-endpoints",
+   "name": "Runtime HTTP endpoints",
+   "group": [
+    "Backend",
+    "Runtime"
+   ]
+  },
+  {
+   "url": "/react-native/deepagents/backend/custom-agent",
+   "name": "Use any model router",
+   "group": [
+    "Backend",
+    "Runtime"
+   ]
+  },
+  {
+   "url": "/react-native/deepagents/backend/custom-ag-ui-agent",
+   "name": "Write your own AG-UI agent",
+   "group": [
+    "Backend",
+    "Runtime"
+   ]
+  },
+  {
+   "url": "/react-native/deepagents/backend/agent-runner",
+   "name": "AgentRunner and persistence",
+   "group": [
+    "Backend",
+    "Runtime"
+   ]
+  },
+  {
+   "url": "/react-native/deepagents/backend/message-history",
+   "name": "Message history",
+   "group": [
+    "Backend",
+    "Runtime"
+   ]
+  },
+  {
+   "url": "/react-native/deepagents/backend/self-managed-agents",
+   "name": "Self-managed agents",
+   "group": [
+    "Backend",
+    "Runtime"
+   ]
+  },
+  {
+   "url": "/react-native/deepagents/backend/ag-ui",
+   "name": "Connect AG-UI agents",
+   "group": [
+    "Backend",
+    "Runtime"
+   ]
+  },
+  {
+   "url": "/react-native/deepagents/runtime-server-adapter",
+   "name": "Deploy to any runtime",
+   "group": [
+    "Backend",
+    "Runtime"
+   ]
+  },
+  {
+   "url": "/react-native/deepagents/deploy/agentcore",
+   "name": "AWS AgentCore",
+   "group": [
+    "Backend",
+    "Deployment"
+   ]
+  },
+  {
+   "url": "/react-native/deepagents/deploy/aws-lambda",
+   "name": "AWS Lambda",
+   "group": [
+    "Backend",
+    "Deployment"
+   ]
+  },
+  {
+   "url": "/react-native/deepagents/deploy/langsmith",
+   "name": "LangSmith Platform",
+   "group": [
+    "Backend",
+    "Deployment"
+   ]
+  },
+  {
+   "url": "/react-native/deepagents/inspector",
+   "name": "Inspector",
+   "group": [
+    "Backend",
+    "Debugging"
+   ]
+  },
+  {
+   "url": "/react-native/deepagents/vs-code-extension",
+   "name": "VS Code Extension",
+   "group": [
+    "Backend",
+    "Debugging"
+   ]
+  },
+  {
+   "url": "/react-native/deepagents/concepts/architecture",
+   "name": "Architecture",
+   "group": [
+    "Learn",
+    "Concepts"
+   ]
+  },
+  {
+   "url": "/react-native/deepagents/concepts/generative-ui-overview",
+   "name": "Generative UI",
+   "group": [
+    "Learn",
+    "Concepts"
+   ]
+  },
+  {
+   "url": "/react-native/deepagents/concepts/oss-vs-enterprise",
+   "name": "Open source vs Intelligence",
+   "group": [
+    "Learn",
+    "Concepts"
+   ]
+  },
+  {
+   "url": "/react-native/deepagents/agentic-protocols",
+   "name": "Agentic Protocols",
+   "group": [
+    "Learn",
+    "Concepts"
+   ]
+  },
+  {
+   "url": "/react-native/deepagents/agentic-protocols/ag-ui",
+   "name": "AG-UI",
+   "group": [
+    "Learn",
+    "Concepts",
+    "Agentic Protocols"
+   ]
+  },
+  {
+   "url": "/react-native/deepagents/agentic-protocols/ag-ui-middleware",
+   "name": "AG-UI Middleware",
+   "group": [
+    "Learn",
+    "Concepts",
+    "Agentic Protocols"
+   ]
+  },
+  {
+   "url": "/react-native/deepagents/agentic-protocols/mcp",
+   "name": "MCP",
+   "group": [
+    "Learn",
+    "Concepts",
+    "Agentic Protocols"
+   ]
+  },
+  {
+   "url": "/react-native/deepagents/agentic-protocols/a2a",
+   "name": "A2A",
+   "group": [
+    "Learn",
+    "Concepts",
+    "Agentic Protocols"
+   ]
+  },
+  {
+   "url": "/react-native/deepagents/contributing/code-contributions",
+   "name": "Code Contributions",
+   "group": [
+    "Other",
+    "Contributing"
+   ]
+  },
+  {
+   "url": "/react-native/deepagents/contributing/docs-contributions",
+   "name": "Documentation Contributions",
+   "group": [
+    "Other",
+    "Contributing"
+   ]
+  },
+  {
+   "url": "/react-native/deepagents/troubleshooting/common-issues",
+   "name": "Common Copilot Issues",
+   "group": [
+    "Other",
+    "Troubleshooting"
+   ]
+  },
+  {
+   "url": "/react-native/deepagents/troubleshooting/debug-mode",
+   "name": "Debug Mode",
+   "group": [
+    "Other",
+    "Troubleshooting"
+   ]
+  },
+  {
+   "url": "/react-native/deepagents/troubleshooting/event-inspector",
+   "name": "AG-UI Event Inspector",
+   "group": [
+    "Other",
+    "Troubleshooting"
+   ]
+  },
+  {
+   "url": "/react-native/deepagents/telemetry",
+   "name": "Open-source telemetry",
+   "group": [
+    "Other"
+   ]
+  },
+  {
+   "url": "/react-native/deepagents/community-frameworks",
+   "name": "Community frameworks",
+   "group": [
+    "Other"
+   ]
+  }
+ ]
+}

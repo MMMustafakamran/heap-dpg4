@@ -1,0 +1,16 @@
+[project]
+name = "agent"
+version = "0.1.0"
+requires-python = ">=3.11"
+# ADDED: no React Native Deep Agents page gives a Python install step. The agents import deepagents,
+# copilotkit (CopilotKitMiddleware, CopilotKitState, StateStreamingMiddleware), langchain_openai and
+# langgraph; langgraph-cli[inmem] serves them (`langgraph dev`, langgraph.json), since no page shows
+# how to serve a Deep Agent either (FINDINGS.md #1).
+dependencies = [
+    "deepagents",
+    "copilotkit",
+    "langchain-openai",
+    "langgraph-cli[inmem]",
+    # CHANGED: langgraph dev on Windows needs colorama for its console logs (local runs only)
+    "colorama; sys_platform == 'win32'",
+]
