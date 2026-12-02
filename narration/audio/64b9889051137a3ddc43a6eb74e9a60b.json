@@ -1,0 +1,9 @@
+{
+ "text": "I'm asking it to email Alex, and to check with me first.",
+ "model": "s2.1-pro-free",
+ "refSha256": "2c9d0ecf4608feacc07c88e869cd4dec601481306a939b7be92fc1bff521a727",
+ "duration": 4.69,
+ "file": "64b9889051137a3ddc43a6eb74e9a60b.mp3",
+ "clip": "DEEPAGENTS-rn-17-GovernedActions",
+ "at": "action#2"
+}

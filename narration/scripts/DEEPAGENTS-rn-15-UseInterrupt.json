@@ -3,19 +3,32 @@
  "segments": [
   {
    "at": "doc",
-   "text": "Ok so this is the pausing the agent for input page for Deep Agents on React Native, and I'm reporting a problem on this page."
+   "text": "Right, this is the pausing the agent for input page, Deep Agents on React Native, and there's a problem with it."
   },
   {
    "at": "ide",
-   "text": "This is my project, I've implemented the exact code from the doc."
+   "text": "Here's the app, umm, the page's code is in there unchanged."
   },
   {
    "at": "demo",
-   "text": "Moving on to the demo. The picker should book a call and the agent should confirm the time, but uh, the slot just gets saved as the agent's name."
+   "text": "Ok, let's launch it."
+  },
+  {
+   "at": "action#2",
+   "text": "I'm asking it to book a call with Alex."
+  },
+  {
+   "at": "sent",
+   "text": "Alright, waiting on it."
+  },
+  {
+   "at": "result",
+   "text": "So a time picker comes up, but choosing a slot doesn't actually book anything, the agent never confirms the time back."
   },
   {
    "at": "+",
-   "text": "So yeah, kindly look into this."
+   "text": "Could you look into this one?"
   }
- ]
+ ],
+ "page": "use-interrupt"
 }

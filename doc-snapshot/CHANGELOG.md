@@ -2,6 +2,10 @@
 
 What each `drift.mjs --sync` took into the snapshot (newest first).
 
+## 2026-12-02 (generative-ui)
+
+- generative-ui: NEW new (+26 / -0)
+
 ## 2026-11-30
 
 - custom-look-and-feel/markdown: NEW new (+67 / -0)

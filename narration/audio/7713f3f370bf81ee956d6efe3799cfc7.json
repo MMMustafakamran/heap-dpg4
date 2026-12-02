@@ -1,0 +1,9 @@
+{
+ "text": "So the board itself shows up fine, that part works, but uh, the agent doesn't really go by what's on the board.",
+ "model": "s2.1-pro-free",
+ "refSha256": "2c9d0ecf4608feacc07c88e869cd4dec601481306a939b7be92fc1bff521a727",
+ "duration": 10.031,
+ "file": "7713f3f370bf81ee956d6efe3799cfc7.mp3",
+ "clip": "DEEPAGENTS-rn-11-RenderingInApp",
+ "at": "result"
+}

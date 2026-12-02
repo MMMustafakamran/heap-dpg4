@@ -3,19 +3,32 @@
  "segments": [
   {
    "at": "doc",
-   "text": "Ok so this is the shared state page for Deep Agents on React Native, and I'm reporting a problem on this page."
+   "text": "So this one's the shared state page, Deep Agents on React Native, and uh, it's not doing what it says."
   },
   {
    "at": "ide",
-   "text": "This is my project, I've implemented the exact code from the doc."
+   "text": "Here's my project, the page's code is in as written."
   },
   {
    "at": "demo",
-   "text": "Moving on to the demo. The agent should write notes into the notes card, but it only answers in the chat and the card stays empty."
+   "text": "Ok, let's try it out."
+  },
+  {
+   "at": "action#2",
+   "text": "I'm telling it I love hiking, so it should save that as a note."
+  },
+  {
+   "at": "sent",
+   "text": "Ok, it's thinking."
+  },
+  {
+   "at": "result",
+   "text": "And, umm, it answers in the chat, but the notes card stays empty, nothing gets written to it."
   },
   {
    "at": "+",
-   "text": "Kindly check this one."
+   "text": "So yeah, that one needs looking at."
   }
- ]
+ ],
+ "page": "shared-state"
 }

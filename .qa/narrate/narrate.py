@@ -178,6 +178,7 @@ def load_timeline(p):
     marks = sorted(({"t": float(m["t"]), "label": m["label"]} for m in tl.get("marks", [])), key=lambda m: m["t"])
     return tl, marks
 
+BG_LEVEL = 0.6     # background (room tone + mic hiss) level relative to the original mix
 FOLLOW_GAP = 0.35  # seconds of breath between a '+' line and the line before it
 
 def line_starts(segs, marks, durs, drop_missing=False):
@@ -510,13 +511,14 @@ def cmd_mix(a):
         filters.append(f"[{k}:a]aresample=48000,aformat=channel_layouts=mono{tempo},adelay={ms}|{ms}[v{k}]")
     n = len(placed)
     # Room tone: brown noise + faint 110 Hz hum at one fixed level, no fades/ducking (VOICE.md section 3).
+    # BG_LEVEL scales the room tone and the mic hiss together (owner, 2026-12-02: 0.6).
     filters.append(f"anoisesrc=color=brown:amplitude=0.07:duration={total:.2f}:sample_rate=48000:seed=7,"
-                   f"highpass=f=60,lowpass=f=1000,volume=0.9[fan]")
-    filters.append(f"sine=frequency=110:duration={total:.2f}:sample_rate=48000,volume=0.012[hum]")
+                   f"highpass=f=60,lowpass=f=1000,volume={0.9 * BG_LEVEL:.3f}[fan]")
+    filters.append(f"sine=frequency=110:duration={total:.2f}:sample_rate=48000,volume={0.012 * BG_LEVEL:.4f}[hum]")
     # Mic floor (owner, 2026-11-23): an always-on headset-mic hiss across the whole clip, so the mic
     # sounds open the entire time, not only under the voice lines. ~15 dB under the voice, steady.
     filters.append(f"anoisesrc=color=pink:amplitude=0.16:duration={total:.2f}:sample_rate=48000:seed=3,"
-                   f"highpass=f=150,lowpass=f=6000[hiss]")
+                   f"highpass=f=150,lowpass=f=6000,volume={BG_LEVEL:.2f}[hiss]")
     filters.append("".join(f"[v{k}]" for k in range(n)) + f"amix=inputs={n}:normalize=0[voice]")
     # --natural: put the voice in the same room as the room tone: headset/laptop-mic band
     # (cut lows and the airy top), a little presence, light compression, a small-room echo.

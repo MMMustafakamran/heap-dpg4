@@ -3,19 +3,32 @@
  "segments": [
   {
    "at": "doc",
-   "text": "Ok so this is the HITL overview page for Deep Agents on React Native, and I'm reporting a small issue on this page."
+   "text": "So this is the human in the loop page for Deep Agents on React Native, umm, a minor problem here."
   },
   {
    "at": "ide",
-   "text": "This is my project, I've implemented the exact code from the doc."
+   "text": "My project, with the code from the page in it."
   },
   {
    "at": "demo",
-   "text": "Moving on to the demo. The main part works with use human in the loop, but the use interrupt example on the page is web React code."
+   "text": "Let's give it a run."
+  },
+  {
+   "at": "action#2",
+   "text": "I'm asking it to book a meeting with Alex about the launch."
+  },
+  {
+   "at": "sent",
+   "text": "Ok, it's on it."
+  },
+  {
+   "at": "result",
+   "text": "The time picker part works fine, but the use interrupt example on this page is web React code, ahh, it's not for React Native."
   },
   {
    "at": "+",
-   "text": "Kindly take a look at that."
+   "text": "So, yeah, that part could use a fix."
   }
- ]
+ ],
+ "page": "human-in-the-loop"
 }

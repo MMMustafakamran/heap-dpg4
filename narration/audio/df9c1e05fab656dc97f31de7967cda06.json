@@ -1,0 +1,9 @@
+{
+ "text": "I'm asking it to book a meeting with Alex about the launch.",
+ "model": "s2.1-pro-free",
+ "refSha256": "2c9d0ecf4608feacc07c88e869cd4dec601481306a939b7be92fc1bff521a727",
+ "duration": 3.762,
+ "file": "df9c1e05fab656dc97f31de7967cda06.mp3",
+ "clip": "DEEPAGENTS-rn-14-HumanInTheLoop",
+ "at": "action#2"
+}

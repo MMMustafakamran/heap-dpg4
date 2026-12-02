@@ -3,19 +3,32 @@
  "segments": [
   {
    "at": "doc",
-   "text": "Ok so this is the governed action approval UI page for Deep Agents on React Native, and I'm reporting a small issue on this page."
+   "text": "This is the governed actions page for Deep Agents on React Native, and, uh, there's a small issue to report."
   },
   {
    "at": "ide",
-   "text": "This is my project, I've implemented the exact code from the doc."
+   "text": "So here's the project, the page's code copied in."
   },
   {
    "at": "demo",
-   "text": "Moving on to the demo. The main part works, the approval card shows up, but the server example for the interrupt path is LangGraph code, not Deep Agents."
+   "text": "Ok, let's run this one."
+  },
+  {
+   "at": "action#2",
+   "text": "I'm asking it to email Alex, and to check with me first."
+  },
+  {
+   "at": "sent",
+   "text": "Right, it's going."
+  },
+  {
+   "at": "result",
+   "text": "The approval card does show up, so the main bit works, but the interrupt example on the page is LangGraph server code, not Deep Agents."
   },
   {
    "at": "+",
-   "text": "So kindly have a look."
+   "text": "Just something to tidy up, please have a look."
   }
- ]
+ ],
+ "page": "governed-actions"
 }

@@ -1,0 +1,9 @@
+{
+ "text": "So it does answer, but that's the built-in agent talking, the page never sets up a Deep Agents agent at all.",
+ "model": "s2.1-pro-free",
+ "refSha256": "2c9d0ecf4608feacc07c88e869cd4dec601481306a939b7be92fc1bff521a727",
+ "duration": 7.012,
+ "file": "ad60d2607863da18a8d8f5ad5ae73327.mp3",
+ "clip": "DEEPAGENTS-rn-01-Quickstart",
+ "at": "result"
+}

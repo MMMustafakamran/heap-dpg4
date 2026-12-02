@@ -3,19 +3,32 @@
  "segments": [
   {
    "at": "doc",
-   "text": "Ok so this is the render agent state in your app page for Deep Agents on React Native, and I'm reporting a small issue on this page."
+   "text": "Alright, this is the render agent state in your app page for Deep Agents on React Native, just a small issue on this one."
   },
   {
    "at": "ide",
-   "text": "This is my project, I've implemented the exact code from the doc."
+   "text": "So this is my app, I dropped the doc's code in as is."
   },
   {
    "at": "demo",
-   "text": "Moving on to the demo. The main part works, the board state shows on screen, but the agent doesn't answer based on that state."
+   "text": "Let's run it and bring up the assistant."
+  },
+  {
+   "at": "action#2",
+   "text": "Asking it to add a task for the launch post."
+  },
+  {
+   "at": "sent",
+   "text": "Ok, let's give it a sec."
+  },
+  {
+   "at": "result",
+   "text": "So the board itself shows up fine, that part works, but uh, the agent doesn't really go by what's on the board."
   },
   {
    "at": "+",
-   "text": "So please have a look at it."
+   "text": "Small one, but please take a look."
   }
- ]
+ ],
+ "page": "rendering-in-app"
 }

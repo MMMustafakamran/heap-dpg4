@@ -1,0 +1,9 @@
+{
+ "text": "So this is my app, I dropped the doc's code in as is.",
+ "model": "s2.1-pro-free",
+ "refSha256": "2c9d0ecf4608feacc07c88e869cd4dec601481306a939b7be92fc1bff521a727",
+ "duration": 3.762,
+ "file": "b15f885730fd48721f823367f82e84a5.mp3",
+ "clip": "DEEPAGENTS-rn-11-RenderingInApp",
+ "at": "ide"
+}

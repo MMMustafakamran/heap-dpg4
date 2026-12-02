@@ -1,0 +1,9 @@
+{
+ "text": "Asking it to add a task for the launch post.",
+ "model": "s2.1-pro-free",
+ "refSha256": "2c9d0ecf4608feacc07c88e869cd4dec601481306a939b7be92fc1bff521a727",
+ "duration": 3.715,
+ "file": "c98641a8af3d2c3a8ef20b9b11685621.mp3",
+ "clip": "DEEPAGENTS-rn-11-RenderingInApp",
+ "at": "action#2"
+}

@@ -19,7 +19,7 @@ Applies to every clip that reports a broken doc page: level 1 (blocker, full scr
 - **Cuts only to remove a contradiction.** Normally the video stays as recorded and the narration fits the real timing. When a clip's error differs from its note/narration, it may be trimmed or cut so the clip and the voice report the same, real error, only if it stays natural (few cuts) and the demo still shows the real error. Otherwise refilm (WORKFLOW A8).
 - **Silences are fine**: one short `sent`/`waiting` reaction is enough, no need to fill the rest of an agent wait with talk. During a silence the room tone keeps playing, so it never sounds dead.
 - **No click or typing sounds**: voice + room tone only (`narrate.py mix` adds clicks only with `--foley`).
-- **Background:** constant room tone (low fan hum + faint hiss), **steady at one fixed level for the whole clip** (no fades or ducking), slightly audible: ~20–24 dB below the voice. Gaps never sound digital.
+- **Background:** constant room tone (low fan hum + faint hiss), **steady at one fixed level for the whole clip** (no fades or ducking), slightly audible, at 60% of its original level (`BG_LEVEL` in `narrate.py`; about 24–28 dB below the voice). Gaps never sound digital.
 
 ## VOICE §4. Lines and slots
 - Each script line is attached to a timeline mark label: `label` (first occurrence) or `label#n` (nth occurrence, 1-based), e.g. `doc`, `ide`, `demo`, `evidence#2`, `result`. Labels: AUTORECORDER §4. A second line in the same segment uses `at: "+"` (starts right after the previous line), never an invented label like `demo2`.

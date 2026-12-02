@@ -1,0 +1,9 @@
+{
+ "text": "So the poem just lands in the chat, and the document view never fills in, nothing streams into it.",
+ "model": "s2.1-pro-free",
+ "refSha256": "2c9d0ecf4608feacc07c88e869cd4dec601481306a939b7be92fc1bff521a727",
+ "duration": 7.709,
+ "file": "f01db39a9c2226e04ee61a2a65689ec0.mp3",
+ "clip": "DEEPAGENTS-rn-12-StateStreaming",
+ "at": "result"
+}

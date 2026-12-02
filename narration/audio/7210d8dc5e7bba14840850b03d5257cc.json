@@ -1,0 +1,9 @@
+{
+ "text": "I'm asking for a short poem about the sea.",
+ "model": "s2.1-pro-free",
+ "refSha256": "2c9d0ecf4608feacc07c88e869cd4dec601481306a939b7be92fc1bff521a727",
+ "duration": 2.601,
+ "file": "7210d8dc5e7bba14840850b03d5257cc.mp3",
+ "clip": "DEEPAGENTS-rn-12-StateStreaming",
+ "at": "action#2"
+}

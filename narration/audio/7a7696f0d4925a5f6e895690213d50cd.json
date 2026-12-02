@@ -1,0 +1,9 @@
+{
+ "text": "This is the app, umm, the code is copied straight from the quickstart.",
+ "model": "s2.1-pro-free",
+ "refSha256": "2c9d0ecf4608feacc07c88e869cd4dec601481306a939b7be92fc1bff521a727",
+ "duration": 4.551,
+ "file": "7a7696f0d4925a5f6e895690213d50cd.mp3",
+ "clip": "DEEPAGENTS-rn-01-Quickstart",
+ "at": "ide"
+}
