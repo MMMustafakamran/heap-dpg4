@@ -7,6 +7,8 @@ import { type ActionContext, type PageActionHandler, type PageRecordConfig } fro
 import { type Page } from 'playwright';
 import { runAndroidStandard } from './android.actions';
 
+export { prepareDemo } from './android.actions';
+
 /** Keys are page ids from `config/pages.config.ts`. Doctor flags any orphans. */
 export const ACTION_MAP: Record<string, PageActionHandler> = {};
 

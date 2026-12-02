@@ -169,6 +169,32 @@ async function reopen(page: Page | null, id: string, cfg: PromptCfg, ctx: Action
   for (const step of cfg.before ?? []) await runStep(page, step, ctx);
 }
 
+let prepared: string | null = null;
+const LOADING = /^(Downloading|Loading from|Bundling)/i;
+
+/**
+ * Called by the recorder when a take starts, while the doc and IDE are on screen: cold-starts the app on
+ * this page and waits until the debug build has loaded its JS bundle, so the demo opens on the loaded page
+ * instead of the "Downloading x%" banner. The take's own action skips the deep link when this ran.
+ */
+export async function prepareDemo(config: Pick<PageRecordConfig, 'id'>, root: string): Promise<void> {
+  prepared = null;
+  await withDeviceLock(root, async () => {
+    sh('input keyevent 3'); await sleep(1000);
+    openDeepLink(config.id);
+    log('deeplink (before the demo)', `copilotqa://page/${config.id}`);
+    const until = Date.now() + 150_000;
+    let seen = 0;
+    while (Date.now() < until) {
+      await sleep(2000);
+      const t = texts(dump().nodes);
+      if (t.some((x) => LOADING.test(x) || METRO_DOWN.test(x))) { seen = 0; continue; }
+      if (t.length >= 2 && ++seen >= 2) break; // two quiet dumps in a row with the page on screen
+    }
+    prepared = config.id;
+  });
+}
+
 /**
  * The Android take: deep link, prompt, send, settle, optional follow-up steps. `page` is the recorder's
  * browser page (cursor on the mirror) or null (probe). The device lock is held for the whole demo.
@@ -180,10 +206,15 @@ export async function runAndroidChat(page: Page | null, config: Pick<PageRecordC
     const settleMs = (cfg.settle ?? 12) * 1000;
 
     // Home screen first, so the previous page's screen isn't on camera while the deep link loads.
-    sh('input keyevent 3'); await sleep(1500);
-    openDeepLink(config.id);
-    log('deeplink', `copilotqa://page/${config.id}`);
-    await sleep(6000);
+    if (page && prepared === config.id) {
+      log('page already open', config.id); // loaded off camera by prepareDemo
+    } else {
+      sh('input keyevent 3'); await sleep(1500);
+      openDeepLink(config.id);
+      log('deeplink', `copilotqa://page/${config.id}`);
+      await sleep(6000);
+    }
+    prepared = null;
     for (const step of cfg.before ?? []) await runStep(page, step, ctx);
 
     let screen = dump();

@@ -1,7 +1,7 @@
 import { existsSync, mkdirSync, readFileSync, rmSync, unlinkSync, writeFileSync } from 'node:fs';
 import { basename, dirname, isAbsolute, join } from 'node:path';
 import { chromium, type Browser, type BrowserContext, type Page } from 'playwright';
-import { executePageAction } from '../actions';
+import * as repoActions from '../actions';
 import { spawnSync } from 'node:child_process';
 import { endTimeline, mark, saveTimeline, setTimelinePage, startTimeline, timelineCheckpoints, timelineEvents, timelineMarks } from './timeline';
 import { selectionsFor } from './code-tags';
@@ -37,6 +37,9 @@ import { carryCursorToNextPage, clickTaskbarApp, ensureOverlays, IDE_ROUTE_PATH,
 import { timeoutsFor } from './timeouts';
 import { docEvidenceFor, highlightDocEvidence, type DocEvidenceItem } from './doc-evidence';
 import { type ActionContext, type PageRecordConfig, type RecorderTimeouts } from './types';
+
+/** Optional repo hook: readies the demo off camera while the doc and IDE play (React Native: cold-starts the app on the page). */
+const prepareDemo = (repoActions as unknown as { prepareDemo?: (config: PageRecordConfig, root: string) => Promise<void> }).prepareDemo;
 
 /**
  * Smoothly and visibly scrolls the simulated VS Code .code-viewport down to the target startLine.
@@ -1471,7 +1474,7 @@ export class RecordingEngine {
       await startRunWatch(page);
       setExpectUi(config.expectUi);
       mark('action');
-      const action = executePageAction(page, config, this.rootDir, ctx).then(() => 'done' as const);
+      const action = repoActions.executePageAction(page, config, this.rootDir, ctx).then(() => 'done' as const);
       action.catch(() => {}); // may still be running when the probe ends early
       const failedCheck = new Promise<'check'>((res) => {
         watch = setInterval(() => {
@@ -1540,6 +1543,9 @@ export class RecordingEngine {
     seedTake(config.id);
     resetIdle();
     restCursorSomewhere();
+    const demoReady = prepareDemo && !config.docOnly
+      ? prepareDemo(config, this.rootDir).catch((e) => console.warn(`   ⚠️ demo prepare failed: ${e instanceof Error ? e.message : String(e)}`))
+      : undefined;
 
     const timeouts = timeoutsFor(config);
     let recordSuccess = false;
@@ -1644,7 +1650,7 @@ export class RecordingEngine {
         if (config.docOnlyAction) {
           // A doc-only finding: the page's action highlights the faulty text and types the note.
           mark('action');
-          await executePageAction(page, config, this.rootDir, ctx);
+          await repoActions.executePageAction(page, config, this.rootDir, ctx);
           if (actionFailures.length > 0) fail(actionFailures.join('; '));
         }
         console.log(`✅ Doc-only recording completed for ${config.id}.`);
@@ -1741,6 +1747,7 @@ export class RecordingEngine {
       // ----------------------------------------------------
       // STEP 3: FRONTEND DEMO PAGE & TAILORED ACTION EXECUTION
       // ----------------------------------------------------
+      if (demoReady) await demoReady;
       await voiceGate('demo');
       mark('demo');
       console.log(`\n🚀 Step 3: Opening Demo (${config.demoUrl})...`);
@@ -1822,7 +1829,7 @@ export class RecordingEngine {
         setExpectUi(config.expectUi);
         await voiceGate('action');
         mark('action');
-        await executePageAction(page, config, this.rootDir, ctx);
+        await repoActions.executePageAction(page, config, this.rootDir, ctx);
         await checkExpectUi(page, 'end');
 
         if (actionFailures.length > 0) {

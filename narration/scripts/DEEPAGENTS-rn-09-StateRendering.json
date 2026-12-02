@@ -23,6 +23,10 @@
    "text": "Ok, it's sent, let's see if anything moves."
   },
   {
+   "at": "waiting",
+   "text": "Giving it a few seconds to work through it."
+  },
+  {
    "at": "result",
    "text": "And yeah, the status just sits on idle, and the progress counter never goes up."
   },
