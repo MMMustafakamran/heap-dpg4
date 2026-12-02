@@ -19,7 +19,7 @@ Docs QA harness for CopilotKit + Deep Agents (Python) (react-native): https://do
 
 ## This repo
 
-- GitHub: `MMMustafakamran/heap-dpg4` (branch `main`), peer `none yet`.
+- GitHub: `MMMustafakamran/heap-dpg4` (branch `main`).
 - Ports (never 3000 / 8000):
   - **8320**: Metro (React Native dev server); the debug app reaches it at 10.0.2.2:8320
   - **8321**: quickstart Copilot Runtime (MyCopilotApp/server.ts)

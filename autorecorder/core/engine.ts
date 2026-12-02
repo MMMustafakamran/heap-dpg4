@@ -25,7 +25,7 @@ import {
 } from './failure-evidence';
 import { gitBashTitle, pickLogs, pickShell, runFailureTerminal } from './failure-terminal';
 import { SERVER_ERROR_PATTERN, findServerTerminal, streamServerTerminal } from './server-terminal';
-import { trimClipHead } from './trim-head';
+import { encodeClipH264, h264Enabled, trimClipHead } from './trim-head';
 import { generateIdeHtml, type IdeTabConfig } from './ide/generator';
 import { closeNotepad, openNotepad, typeInNotepad } from './overlays/notepad';
 import { loadVoicePlan, voiceGate, voiceHasLine, voiceHoldMs, voiceTail } from './voice';
@@ -53,7 +53,7 @@ async function humanScrollCodeViewport(
   viewIdx: number,
 ): Promise<void> {
   if (startLine <= 14) {
-    await sleep(300);
+    await sleep(150);
     return;
   }
 
@@ -71,7 +71,7 @@ async function humanScrollCodeViewport(
     const distance = targetY - startY;
     if (Math.abs(distance) < 15) return;
 
-    const steps = 32;
+    const steps = 16;
     for (let i = 1; i <= steps; i++) {
       const t = i / steps;
       // Smooth cubic ease-in-out
@@ -82,7 +82,7 @@ async function humanScrollCodeViewport(
     }
   }, { targetY: targetScrollTop, idx: viewIdx });
 
-  await sleep(350);
+  await sleep(200);
 }
 
 /** Current scroll offset of the doc page's scroller (or the window). */
@@ -174,7 +174,7 @@ async function dragSelectDocCode(
   await page.evaluate(`(function(){var c=document.getElementById('playwright-virtual-mouse');if(c)c.style.transform='translate(-4px, -2px) scale(0.9)';})()`).catch(() => {});
 
   const steps = 16;
-  const stepMs = Math.min(70, Math.max(30, 950 / steps));
+  const stepMs = Math.min(35, Math.max(15, 450 / steps));
   let selecting = true;
   for (let i = 1; i <= steps; i++) {
     const t = i / steps;
@@ -716,7 +716,7 @@ export class RecordingEngine {
     // Drag down: one visual step per line, faster on long ranges, a little
     // uneven like a hand on a mouse. Whole selection bounded at ~1.2s.
     const lines = Math.max(1, to - from);
-    const stepMs = Math.min(45, Math.max(14, 1100 / lines));
+    const stepMs = Math.min(22, Math.max(7, 550 / lines));
     const bottom = lastVisible ? lastVisible.y + lastVisible.height / 2 : first.y + lines * first.height;
     for (let n = from + 1; n <= to; n++) {
       const t = (n - from) / lines;
@@ -812,15 +812,15 @@ export class RecordingEngine {
       // Skim the whole page to the bottom in wheel bursts, so the clip shows
       // all of the doc, then come back up to its first code block.
       console.log(`   Skimming the doc page to the bottom...`);
-      await humanScrollDown(page, 20000, 4500, { toBottom: true });
+      await humanScrollDown(page, 20000, 1800, { toBottom: true });
       // A late hydration remount resets the scroller to the top. If that
       // happened under the skim, do it once more now that the page is settled.
       if ((await docScrollTop(page)) < 200) {
         console.log(`   Page snapped back to the top (late hydration); skimming again...`);
         await pause(400);
-        await humanScrollDown(page, 20000, 4500, { toBottom: true });
+        await humanScrollDown(page, 20000, 1800, { toBottom: true });
       }
-      await pause(500);
+      await pause(300);
       // Error clips: the evidence highlight is the doc selection; a generic snippet drag first
       // reads as a stray selection of the wrong block (review 2026-11-17).
       const codeBox = evidence.length ? null : await scrollDocCodeBlockIntoView(page);
@@ -834,7 +834,7 @@ export class RecordingEngine {
         await humanGlide(page, rx, ry);
       }
       // A beat on the selected snippet before switching apps.
-      await pause(900);
+      await pause(500);
 
       // Error clips: the faulty doc text, drag-selected and held, one
       // `evidence` mark each. No evidence (✅ pages) -> nothing. Never throws.
@@ -973,7 +973,7 @@ export class RecordingEngine {
       // The drag is time spent looking at the code, so it comes out of the
       // dwell rather than on top of it; the take stays the same length.
       await pause(
-        tabs[idx].scrollOnly ? Math.max(3200, opts.dwellMs) : plain ? Math.max(1800, opts.dwellMs) : Math.max(600, opts.dwellMs - dragMs),
+        tabs[idx].scrollOnly ? Math.max(1500, opts.dwellMs) : plain ? Math.max(1100, opts.dwellMs) : Math.max(400, opts.dwellMs - dragMs),
       );
 
       for (const b of blocks) {
@@ -1692,7 +1692,7 @@ export class RecordingEngine {
       );
       try {
         await this.showIde(page, ideTabs, config.demoUrl, {
-          dwellMs: hasExtraTabs ? 1500 : 1800,
+          dwellMs: hasExtraTabs ? 900 : 1100,
           clickTabs: true,
           preparedUrl: ideUrl,
           alreadyOpen: ideOpened,
@@ -1820,6 +1820,7 @@ export class RecordingEngine {
         await startUiLog(page);
         await startRunWatch(page);
         setExpectUi(config.expectUi);
+        await voiceGate('action');
         mark('action');
         await executePageAction(page, config, this.rootDir, ctx);
         await checkExpectUi(page, 'end');

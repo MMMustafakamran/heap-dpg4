@@ -82,7 +82,7 @@ const PHONE_PAGE = (pageId: string) => `<!doctype html>
 <style>
   html,body{margin:0;height:100%;background:#202124;font-family:"Segoe UI",Roboto,sans-serif;overflow:hidden}
   .wrap{height:100%;display:flex;align-items:center;justify-content:center;gap:14px}
-  .phone{position:relative;height:calc(100vh - 56px);aspect-ratio:var(--ar,0.45);background:#0b0b0c;border-radius:46px;
+  .phone{position:relative;height:82vh;aspect-ratio:var(--ar,0.45);background:#0b0b0c;border-radius:46px;
     padding:14px;box-shadow:0 0 0 2px #3c4043,0 18px 50px rgba(0,0,0,.55);box-sizing:border-box}
   .phone::before{content:"";position:absolute;top:22px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:#1b1b1d;z-index:2}
   #screen{display:block;width:100%;height:100%;object-fit:contain;border-radius:34px;background:#000}

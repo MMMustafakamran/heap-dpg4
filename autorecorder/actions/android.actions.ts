@@ -15,6 +15,7 @@ import { type Page } from 'playwright';
 import { type ActionContext, type PageActionHandler, type PageRecordConfig } from '../core/types';
 import { humanClick, humanGlide, sleep } from '../core/overlays/cursor';
 import { checkpoint, mark } from '../core/timeline';
+import { voiceGate, voiceHoldMs } from '../core/voice';
 import {
   appAlive, byLabel, center, dump, inputText, isRedbox, openDeepLink, screencap, sh, tapXY, texts, withDeviceLock,
   type UiNode,
@@ -218,6 +219,7 @@ export async function runAndroidChat(page: Page | null, config: Pick<PageRecordC
     const { w, h } = deviceSize(screen.nodes);
     let sent = false;
     let baseline: string[] = [];
+    let sentMarkAt = 0; // takes only: when the `sent` mark fired (VOICE §4)
 
     if (cfg.prompt && !cfg.noInput) {
       const inputs = screen.nodes.filter((n) => n.cls.endsWith('EditText'));
@@ -227,7 +229,7 @@ export async function runAndroidChat(page: Page | null, config: Pick<PageRecordC
       } else {
         await tapNode(page, input, 'composer', w, h);
         await sleep(600);
-        if (page) mark('action', `type: ${cfg.prompt}`);
+        if (page) { await voiceGate('action'); mark('action', `type: ${cfg.prompt}`); }
         await pastePrompt(cfg.prompt);
         await sleep(700);
         if (cfg.hideKeyboardBeforeSend && /mInputShown=true/.test(sh('dumpsys input_method'))) {
@@ -242,6 +244,7 @@ export async function runAndroidChat(page: Page | null, config: Pick<PageRecordC
         if (btn) await tapNode(page, btn, `send (${label})`, w, h);
         else { sh('input keyevent 66'); log('key', 'enter (no send button)'); }
         sent = true;
+        if (page) { await voiceGate('sent'); mark('sent'); sentMarkAt = Date.now(); }
         await sleep(2000);
         shot('post-send', dump().nodes);
         // The prompt still in the composer: the tap missed (a composer at the bottom edge): tap its upper part.
@@ -257,18 +260,29 @@ export async function runAndroidChat(page: Page | null, config: Pick<PageRecordC
     } else if (cfg.tap && cfg.noInput) {
       baseline = texts(screen.nodes);
       const btn = byLabel(screen.nodes, cfg.tap) ?? (await waitForText(cfg.tap, 90));
-      if (btn) { await tapNode(page, btn, cfg.tap, w, h); sent = true; }
+      if (btn) {
+        await tapNode(page, btn, cfg.tap, w, h); sent = true;
+        if (page) { await voiceGate('sent'); mark('sent'); sentMarkAt = Date.now(); }
+      }
       else ctx.fail(`No "${cfg.tap}" button on screen`);
     }
 
     // Settle: visible text stops changing for settleMs, or the timeout.
     let last = JSON.stringify(texts(dump().nodes)), stableSince = Date.now();
+    let changed = false, waitingMarked = false;
     while (Date.now() - t0 < timeoutMs) {
       await sleep(3000);
       const now = JSON.stringify(texts(dump().nodes));
-      if (now !== last) { last = now; stableSince = Date.now(); }
+      if (now !== last) { last = now; stableSince = Date.now(); changed = true; }
       else if (Date.now() - stableSince >= settleMs) break;
+      // VOICE §4: one `waiting` mark ~8 s after the send while the screen still looks as it did then.
+      if (page && sentMarkAt && !changed && !waitingMarked && Date.now() - sentMarkAt >= 8000) {
+        waitingMarked = true;
+        await voiceGate('waiting'); mark('waiting');
+      }
     }
+    // VOICE §4: the reply is judged here (the screen settled or the timeout ran out): the `result` line.
+    if (page && sentMarkAt) { await voiceGate('result'); mark('result'); }
 
     for (const step of cfg.then ?? []) await runStep(page, step, ctx);
 
@@ -297,7 +311,8 @@ export async function runAndroidChat(page: Page | null, config: Pick<PageRecordC
       void checkpoint(`ui:${config.id}`, `"${cfg.expect}" on screen`, () => hit);
       if (!hit) ctx.fail(`The page's result never showed: no "${cfg.expect}" on screen`);
     }
-    if (page) await sleep(1500);
+    // The demo stays up until the `result` line (and its `+` lines) ended, then the take goes on.
+    if (page) await sleep(Math.max(1500, voiceHoldMs('result')));
     return { texts: finalTexts, fresh, redbox: red, alive, sent };
   });
 }

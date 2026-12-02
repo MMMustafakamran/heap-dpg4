@@ -212,11 +212,13 @@ def resolve(marks, key):
 
 def find_clip(clip_name, timeline_p):
     d = os.path.dirname(os.path.abspath(timeline_p))
-    cands = [os.path.join(d, clip_name + ".webm")]
+    # The recording is <clip>.webm, or <clip>.mp4 when the recorder encodes H.264 (AUTORECORD_CODEC).
+    cands = [os.path.join(d, clip_name + ext) for ext in (".webm", ".mp4")]
     roots = [os.environ["NARRATE_ROOT"]] if os.environ.get("NARRATE_ROOT") else _workspace_candidates()[:4]
     for r in roots:
-        cands += glob.glob(os.path.join(r, "*", "autorecorder", "videos", clip_name + ".webm"))
-        cands += glob.glob(os.path.join(r, "autorecorder", "videos", clip_name + ".webm"))
+        for ext in (".webm", ".mp4"):
+            cands += glob.glob(os.path.join(r, "*", "autorecorder", "videos", clip_name + ext))
+            cands += glob.glob(os.path.join(r, "autorecorder", "videos", clip_name + ext))
     return next((c for c in cands if os.path.exists(c)), None)
 
 
@@ -538,8 +540,8 @@ def cmd_mix(a):
         filters.append("[vn][fan][hum][hiss]amix=inputs=4:normalize=0,aresample=48000,"
                        "aformat=sample_rates=48000:channel_layouts=stereo[aout]")
     cmd = ["ffmpeg", "-v", "error", "-y", *inputs, "-i", a.clip, *extra, "-filter_complex", ";".join(filters),
-           "-map", f"{n}:v", "-map", "[aout]", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
-           "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-t", f"{total:.2f}", a.out]
+           "-map", f"{n}:v", "-map", "[aout]", "-c:v", "libx264", "-preset", "faster", "-tune", "stillimage", "-crf", "28",
+           "-pix_fmt", "yuv420p", "-movflags", "+faststart", "-c:a", "aac", "-b:a", "160k", "-t", f"{total:.2f}", a.out]
     try:
         subprocess.run(cmd, check=True)
     finally:
@@ -737,6 +739,52 @@ def cmd_tag_pages(a):
     return 0
 
 
+# ---------------------------------------------------------------- lint
+
+LINT_MAX_SCRIPTS = 3   # a sentence in more scripts than this reads as a template (VOICE §5)
+LINT_MIN_WORDS = 3     # shorter bits ("ok so", "yeah") are fillers, not sentences
+
+def lint_sentences(text):
+    """Normalized sentences of one line: lowercased, fillers/punctuation dropped, spaces collapsed."""
+    out = []
+    for raw in re.split(r"(?<=[.!?])\s+", text):
+        norm = " ".join(re.findall(r"[a-z0-9']+", raw.lower()))
+        norm = re.sub(r"\b(umm|um|uh|ahh|ah)\b ?", "", norm).strip()
+        if len(norm.split()) >= LINT_MIN_WORDS:
+            out.append(norm)
+    return out
+
+def lint_scripts(paths, max_scripts=LINT_MAX_SCRIPTS):
+    """[(sentence, [script names])] for sentences found in more than max_scripts scripts."""
+    seen = {}
+    for sp in paths:
+        s = load_json(sp)
+        if not isinstance(s, dict) or "segments" not in s:
+            continue
+        name = os.path.basename(sp)
+        for seg in s["segments"]:
+            for sent in lint_sentences(seg.get("text", "")):
+                seen.setdefault(sent, set()).add(name)
+    return sorted(((k, sorted(v)) for k, v in seen.items() if len(v) > max_scripts), key=lambda kv: -len(kv[1]))
+
+def cmd_lint(a):
+    """Soft repetition check over narration/scripts/*.json: warns, never fails (exit 0)."""
+    paths = []
+    for r in a.paths:
+        d = os.path.join(r, "narration", "scripts") if os.path.isdir(os.path.join(r, "narration", "scripts")) else r
+        if os.path.isdir(d):
+            paths += [p for p in sorted(glob.glob(os.path.join(d, "*.json"))) if not p.endswith((".fit.json", ".rewritten.json"))]
+        else:
+            paths.append(d)
+    hits = lint_scripts(paths, a.max_scripts)
+    for sent, names in hits:
+        print(f"warning: in {len(names)} scripts: \"{sent}\"", file=sys.stderr)
+        for n in names:
+            print(f"  {n}", file=sys.stderr)
+    print(f"lint: {len(paths)} scripts, {len(hits)} repeated sentence(s) (more than {a.max_scripts} scripts)")
+    return 0
+
+
 # ---------------------------------------------------------------- import-cache
 
 def cmd_import(a):
@@ -778,7 +826,7 @@ def main(argv=None):
         p.add_argument("--audio-dir", default=default_audio_dir())
         if fitopts:
             if clipopt:
-                p.add_argument("--clip", help="clip .webm (for the last slot's end; auto-found if omitted)")
+                p.add_argument("--clip", help="clip .webm/.mp4 (for the last slot's end; auto-found if omitted)")
             p.add_argument("--max-overlap", type=float, default=MAX_OVERLAP)
             p.add_argument("--max-gap", type=float, default=MAX_GAP)
         return p
@@ -817,6 +865,11 @@ def main(argv=None):
 
     p = sub.add_parser("tag-pages"); p.add_argument("repo", help="repo root with assignment.json")
     p.set_defaults(fn=cmd_tag_pages)
+
+    p = sub.add_parser("lint", help="warn when a sentence repeats across many scripts (never fails)")
+    p.add_argument("paths", nargs="+", help="repo roots, narration/scripts dirs or script files")
+    p.add_argument("--max-scripts", type=int, default=LINT_MAX_SCRIPTS)
+    p.set_defaults(fn=cmd_lint)
 
     p = sub.add_parser("voice-id"); p.add_argument("--write", metavar="narration/voice.json")
     p.set_defaults(fn=cmd_voice_id)

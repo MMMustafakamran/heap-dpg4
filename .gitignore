@@ -13,6 +13,7 @@ autorecorder/videos/
 clips-staging/
 staging/
 logs/
+ci-logs/
 *.log
 ci-artifacts/
 # recorder / pipeline run output

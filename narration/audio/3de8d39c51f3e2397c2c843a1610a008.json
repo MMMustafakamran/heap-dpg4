@@ -1,0 +1,9 @@
+{
+ "text": "Ok, it's sent, let's see if anything moves.",
+ "model": "s2.1-pro-free",
+ "refSha256": "2c9d0ecf4608feacc07c88e869cd4dec601481306a939b7be92fc1bff521a727",
+ "duration": 3.065,
+ "file": "3de8d39c51f3e2397c2c843a1610a008.mp3",
+ "clip": "DEEPAGENTS-rn-09-StateRendering",
+ "at": "sent"
+}

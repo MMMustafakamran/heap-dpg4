@@ -16,7 +16,7 @@ adb shell "run-as com.mycopilotapp cat shared_prefs/com.mycopilotapp_preferences
 adb reverse tcp:8320 tcp:8320 || true   # localhost:8320 on the device also reaches Metro
 # A photo on the device for the Multimodal Attachments page's Attach picker (the reader picks their own).
 adb push tools/attach-sample.png /sdcard/Download/attach-sample.png && adb shell am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d file:///sdcard/Download/attach-sample.png >/dev/null || true
-mkdir -p logs
+mkdir -p logs ci-logs
 # Bundle Mode writes .worklets/<id>.js on the fly; Metro can fail the first bundles with "Failed to get the
 # SHA-1" (react-native-streamdown's guide: "reload the app a few times"). Warm the exact bundle the app asks
 # for until Metro serves it (HTTP 200); after 3 failures in a row, restart Metro so it indexes them.
@@ -37,15 +37,25 @@ for i in $(seq 1 15); do
   fi
   sleep 3
 done
-adb logcat -v time > logs/logcat.log 2>&1 &
+adb logcat -v time > ci-logs/logcat.log 2>&1 &
+# Open the app once off camera: the device loads the JS bundle now, so the first filmed take starts without the "Downloading x%" banner.
+adb shell monkey -p com.mycopilotapp -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1
+for i in $(seq 1 60); do
+  sleep 3
+  adb shell uiautomator dump /sdcard/warm.xml >/dev/null 2>&1
+  x=$(adb shell cat /sdcard/warm.xml 2>/dev/null)
+  echo "$x" | grep -qiE 'Downloading|Loading from|Bundling' && continue
+  echo "$x" | grep -q 'package="com.mycopilotapp"' && { echo "app loaded after $((i * 3))s"; break; }
+done
+sleep 5
 node autorecorder/scripts/write-versions.mjs 2>/dev/null || echo "::warning::write-versions failed"
 cd autorecorder
 if [ "${MODE:-record}" = "probe" ]; then
   # Every page of the shard, one at a time on this emulator; a failing page gets a second run.
-  npx tsx ../tools/probe-android.mts ${PAGES//,/ } --repeat 1 --retry-fail 1 2>&1 | tee ../logs/probe.log
+  npx tsx ../tools/probe-android.mts ${PAGES//,/ } --repeat 1 --retry-fail 1 2>&1 | tee ../ci-logs/probe.log
 else
   xvfb-run --auto-servernum --server-args="-screen 0 1920x1080x24" \
-    npm run record -- "--pages=$PAGES" 2>&1 | tee ../logs/record.log
+    npm run record -- "--pages=$PAGES" 2>&1 | tee ../ci-logs/record.log
 fi
 echo "exit=${PIPESTATUS[0]}"
 exit 0

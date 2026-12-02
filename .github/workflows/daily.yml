@@ -428,9 +428,10 @@ jobs:
       - name: Start servers (NO_EMU=1 start-all.sh)
         run: |
           set -euo pipefail
-          mkdir -p logs
+          # logs/ holds only the servers' own logs (the failure terminal lists it); runner output goes to ci-logs/.
+          mkdir -p logs ci-logs
           # NO_EMU skips every adb/emulator call (its ANDROID_HOME default is Windows-only).
-          NO_EMU=1 nohup bash start-all.sh > logs/start-all.log 2>&1 &
+          NO_EMU=1 nohup bash start-all.sh > ci-logs/start-all.log 2>&1 &
           for hp in 8320/status 8321/api/copilotkit/info 8322/ 8323/docs; do
             port=${hp%%/*}; path=/${hp#*/}
             ok=
@@ -439,8 +440,8 @@ jobs:
               sleep 5
             done
             if [ -z "$ok" ]; then
-              case "$port" in 8320) echo "::error::Metro :8320 did not come up"; tail -n 40 logs/*.log; exit 1 ;; esac
-              echo "::warning::server on :$port did not come up; pages that use it will show the error"; tail -n 40 logs/*.log
+              case "$port" in 8320) echo "::error::Metro :8320 did not come up"; tail -n 40 logs/*.log ci-logs/start-all.log; exit 1 ;; esac
+              echo "::warning::server on :$port did not come up; pages that use it will show the error"; tail -n 40 logs/*.log ci-logs/start-all.log
               continue
             fi
             echo "up: :$port$path"
@@ -506,14 +507,14 @@ jobs:
         if: always()
         with:
           python-version: '3.12'
-      - name: Clip checks for this shard (the report job reuses them)
+      - name: Clip checks for this shard (the report job reuses them), then H.264 for non-narrated clips
         if: always()
         run: |
           set +e
           bash .qa/tools/get-ffmpeg.sh
           export PATH="$HOME/ffmpeg-static:$PATH"
           python -m pip install -q numpy
-          python .qa/tools/ci_post.py --checks-only --videos autorecorder/videos --out out/run || echo "::warning::shard checks failed; the report job checks these clips itself"
+          python .qa/tools/ci_post.py --checks-only --shrink --videos autorecorder/videos --out out/run || echo "::warning::shard checks failed; the report job checks these clips itself"
           exit 0
 
       - name: Upload shard (temporary)
@@ -524,6 +525,7 @@ jobs:
           path: |
             autorecorder/videos/
             logs/
+            ci-logs/
           if-no-files-found: ignore
           retention-days: 1
 
@@ -587,8 +589,9 @@ jobs:
                           shutil.copytree(f, dst / f.name, dirs_exist_ok=True)
                       else:
                           shutil.copy2(f, dst / f.name)
-              if (sh / "logs").is_dir():
-                  shutil.copytree(sh / "logs", Path("out/run/logs") / sh.name, dirs_exist_ok=True)
+              for d in ("logs", "ci-logs"):
+                  if (sh / d).is_dir():
+                      shutil.copytree(sh / d, Path("out/run") / d / sh.name, dirs_exist_ok=True)
           if merged["shards"]:
               (dst / "RECORD_RESULTS.json").write_text(json.dumps(merged, indent=2, ensure_ascii=False), encoding="utf-8")
           print(f"merged {len(merged['shards'])} shard(s): {merged['passed']} passed, {merged['failed']} failed")
