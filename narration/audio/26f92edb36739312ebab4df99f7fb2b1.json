@@ -1,0 +1,9 @@
+{
+ "text": "Moving on to the demo. It should show the research progress, but the status just stays on idle and the counter never moves.",
+ "model": "s2.1-pro-free",
+ "refSha256": "2c9d0ecf4608feacc07c88e869cd4dec601481306a939b7be92fc1bff521a727",
+ "duration": 7.663,
+ "file": "26f92edb36739312ebab4df99f7fb2b1.mp3",
+ "clip": "DEEPAGENTS-rn-09-StateRendering",
+ "at": "demo"
+}

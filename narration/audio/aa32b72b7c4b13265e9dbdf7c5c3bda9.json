@@ -1,0 +1,9 @@
+{
+ "text": "Moving on to the demo. The main part works, the approval card shows up, but the server example for the interrupt path is LangGraph code, not Deep Agents.",
+ "model": "s2.1-pro-free",
+ "refSha256": "2c9d0ecf4608feacc07c88e869cd4dec601481306a939b7be92fc1bff521a727",
+ "duration": 10.31,
+ "file": "aa32b72b7c4b13265e9dbdf7c5c3bda9.mp3",
+ "clip": "DEEPAGENTS-rn-17-GovernedActions",
+ "at": "demo"
+}

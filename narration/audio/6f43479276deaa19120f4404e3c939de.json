@@ -1,0 +1,9 @@
+{
+ "text": "Moving on to the demo. The agent should write notes into the notes card, but it only answers in the chat and the card stays empty.",
+ "model": "s2.1-pro-free",
+ "refSha256": "2c9d0ecf4608feacc07c88e869cd4dec601481306a939b7be92fc1bff521a727",
+ "duration": 8.499,
+ "file": "6f43479276deaa19120f4404e3c939de.mp3",
+ "clip": "DEEPAGENTS-rn-10-SharedState",
+ "at": "demo"
+}

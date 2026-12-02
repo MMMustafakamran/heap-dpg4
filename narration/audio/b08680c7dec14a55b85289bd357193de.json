@@ -1,0 +1,9 @@
+{
+ "text": "Moving on to the demo. The main part works, the board state shows on screen, but the agent doesn't answer based on that state.",
+ "model": "s2.1-pro-free",
+ "refSha256": "2c9d0ecf4608feacc07c88e869cd4dec601481306a939b7be92fc1bff521a727",
+ "duration": 8.87,
+ "file": "b08680c7dec14a55b85289bd357193de.mp3",
+ "clip": "DEEPAGENTS-rn-11-RenderingInApp",
+ "at": "demo"
+}

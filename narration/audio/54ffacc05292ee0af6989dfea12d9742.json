@@ -1,0 +1,9 @@
+{
+ "text": "Moving on to the demo. The slot buttons should book a call, but the page gives no backend for this agent, so umm, it doesn't work as written.",
+ "model": "s2.1-pro-free",
+ "refSha256": "2c9d0ecf4608feacc07c88e869cd4dec601481306a939b7be92fc1bff521a727",
+ "duration": 10.82,
+ "file": "54ffacc05292ee0af6989dfea12d9742.mp3",
+ "clip": "DEEPAGENTS-rn-16-HeadlessInterrupts",
+ "at": "demo"
+}
