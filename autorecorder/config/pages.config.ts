@@ -94,6 +94,7 @@ export const PAGES = definePages([
   },
   {
     id: 'state-rendering', name: 'State Rendering', videoName: 'StateRendering',
+    shape: 'doc', // AUTORECORDER §2b shape A: doc + evidence only
     docPath: 'generative-ui/state-rendering', route: '?page=state-rendering',
     ideFile: 'MyCopilotApp/pages/state-rendering/src/ResearchProgress.tsx', startLine: 1, endLine: 29,
     extraTabs: [
@@ -122,6 +123,7 @@ export const PAGES = definePages([
   },
   {
     id: 'state-streaming', name: 'State Streaming', videoName: 'StateStreaming',
+    shape: 'doc', // AUTORECORDER §2b shape A: doc + evidence only
     docPath: 'shared-state/streaming', route: '?page=state-streaming',
     ideFile: 'MyCopilotApp/pages/state-streaming/src/DocumentView.tsx', startLine: 1, endLine: 19,
     extraTabs: [
@@ -149,6 +151,7 @@ export const PAGES = definePages([
   },
   {
     id: 'use-interrupt', name: 'Pausing the Agent for Input', videoName: 'UseInterrupt',
+    shape: 'doc', // AUTORECORDER §2b shape A: doc + evidence only
     docPath: 'human-in-the-loop/useInterrupt', route: '?page=use-interrupt',
     ideFile: 'MyCopilotApp/pages/use-interrupt/src/MeetingChat.tsx', startLine: 1, endLine: 39,
     extraTabs: [
@@ -159,6 +162,7 @@ export const PAGES = definePages([
   },
   {
     id: 'headless-interrupts', name: 'Headless Interrupts', videoName: 'HeadlessInterrupts',
+    shape: 'doc', // AUTORECORDER §2b shape A: doc + evidence only
     docPath: 'human-in-the-loop/headless', route: '?page=headless-interrupts',
     ideFile: 'MyCopilotApp/pages/headless-interrupts/src/HeadlessInterruptPanel.tsx', startLine: 1, endLine: 45,
     extraTabs: [

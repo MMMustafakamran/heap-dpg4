@@ -1,34 +1,22 @@
 {
  "clip": "DEEPAGENTS-rn-15-UseInterrupt",
+ "page": "use-interrupt",
  "segments": [
   {
    "at": "doc",
-   "text": "Right, this is the pausing the agent for input page, Deep Agents on React Native, and there's a problem with it."
+   "text": "Alright, I'm on the pausing the agent for input page, Deep Agents on React Native, reporting an issue."
   },
   {
-   "at": "ide",
-   "text": "Here's the app, umm, the page's code is in there unchanged."
-  },
-  {
-   "at": "demo",
-   "text": "Ok, let's launch it."
-  },
-  {
-   "at": "action#2",
-   "text": "I'm asking it to book a call with Alex."
-  },
-  {
-   "at": "sent",
-   "text": "Alright, waiting on it."
-  },
-  {
-   "at": "result",
-   "text": "So a time picker comes up, but choosing a slot doesn't actually book anything, the agent never confirms the time back."
+   "at": "evidence",
+   "text": "So the agent part, the one with the schedule meeting tool, uh, says it's not available for Deep Agents yet."
   },
   {
    "at": "+",
-   "text": "Could you look into this one?"
+   "text": "No agent means nothing ever pauses, so the picker on the page has nothing to answer."
+  },
+  {
+   "at": "+",
+   "text": "Could you have a look at this one?"
   }
- ],
- "page": "use-interrupt"
+ ]
 }

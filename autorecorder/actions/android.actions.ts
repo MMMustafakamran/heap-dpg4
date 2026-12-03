@@ -16,10 +16,19 @@ import { type ActionContext, type PageActionHandler, type PageRecordConfig } fro
 import { humanClick, humanGlide, sleep } from '../core/overlays/cursor';
 import { checkpoint, mark } from '../core/timeline';
 import { voiceGate, voiceHoldMs } from '../core/voice';
+import { registerDocEvidence } from '../core/doc-evidence';
+import { loadFindings } from '../core/findings';
 import {
   appAlive, byLabel, center, dump, inputText, isRedbox, openDeepLink, screencap, sh, tapXY, texts, withDeviceLock,
   type UiNode,
 } from './adb';
+
+/**
+ * Finding evidence and notes live on each page's `finding` record in assignment.json (core/findings.ts);
+ * level 2 (KNOWN_ISSUE, already reported) gets no highlight in a full clip.
+ */
+export const { FINDING_NOTES, FINDING_EVIDENCE, KNOWN_ISSUE } = loadFindings();
+registerDocEvidence(FINDING_EVIDENCE, { skip: KNOWN_ISSUE });
 
 const log = (what: string, detail = '') => console.log(`   📱 ${what}${detail ? `: ${detail}` : ''}`);
 

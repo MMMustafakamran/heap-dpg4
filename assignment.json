@@ -564,7 +564,7 @@
     "level": 2,
     "evidence": [
      {
-      "text": "This sample comes from the showcase's `shared-state-streaming` demo, and Langchain DeepAgents doesn't have it yet.",
+      "text": "Not available for Langchain DeepAgents yet",
       "caption": "Backend sample not available for Deep Agents (FINDINGS.md #4)"
      }
     ],
@@ -687,7 +687,7 @@
     "level": 2,
     "evidence": [
      {
-      "text": "This sample comes from the showcase's `gen-ui-interrupt` demo, and Langchain DeepAgents doesn't have it yet.",
+      "text": "Not available for Langchain DeepAgents yet",
       "caption": "schedule_meeting backend not available (FINDINGS.md #5)"
      }
     ],

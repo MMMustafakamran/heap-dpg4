@@ -1,34 +1,22 @@
 {
  "clip": "DEEPAGENTS-rn-12-StateStreaming",
+ "page": "state-streaming",
  "segments": [
   {
    "at": "doc",
-   "text": "Ok, state streaming page now, Deep Agents on React Native, and this one's broken."
+   "text": "Ok, state streaming page now, Deep Agents on React Native, and there's a problem here."
   },
   {
-   "at": "ide",
-   "text": "This is the project, with the page's snippets pasted in."
-  },
-  {
-   "at": "demo",
-   "text": "Ok, let's fire it up."
-  },
-  {
-   "at": "action#2",
-   "text": "I'm asking for a short poem about the sea."
-  },
-  {
-   "at": "sent",
-   "text": "Hmm, it's working on it."
-  },
-  {
-   "at": "result",
-   "text": "So the poem just lands in the chat, and the document view never fills in, nothing streams into it."
+   "at": "evidence",
+   "text": "Right where the backend should be, umm, it just says it's not available for Deep Agents yet."
   },
   {
    "at": "+",
-   "text": "That's the issue on this page, could someone check it?"
+   "text": "So there's no agent that streams the document, and the frontend has nothing to show."
+  },
+  {
+   "at": "+",
+   "text": "That one needs looking at."
   }
- ],
- "page": "state-streaming"
+ ]
 }

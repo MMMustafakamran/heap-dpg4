@@ -4,35 +4,19 @@
  "segments": [
   {
    "at": "doc",
-   "text": "Alright, so this is the state rendering page, Deep Agents on React Native, and umm, it doesn't work the way it says."
+   "text": "So this one's the state rendering page, Deep Agents on React Native, and it's not working right."
   },
   {
-   "at": "ide",
-   "text": "Here's my project, I just put the doc's code in as it is."
-  },
-  {
-   "at": "demo",
-   "text": "Ok, let's open it up on the emulator."
-  },
-  {
-   "at": "action#2",
-   "text": "I'm asking it to write a short report, that should kick off the research progress."
-  },
-  {
-   "at": "sent",
-   "text": "Ok, it's sent, let's see if anything moves."
-  },
-  {
-   "at": "waiting",
-   "text": "Giving it a few seconds to work through it."
-  },
-  {
-   "at": "result",
-   "text": "And yeah, the status just sits on idle, and the progress counter never goes up."
+   "at": "evidence",
+   "text": "It tells you to ask the researcher agent for a report, but uh, the page never actually gives you that agent."
   },
   {
    "at": "+",
-   "text": "So, uh, that's the problem on this page, could you have a look?"
+   "text": "Without the agent there's nothing to drive the progress, so the page can't work as written."
+  },
+  {
+   "at": "+",
+   "text": "So yeah, worth a look."
   }
  ]
 }
