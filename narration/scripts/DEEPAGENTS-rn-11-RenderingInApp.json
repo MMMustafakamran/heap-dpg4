@@ -15,7 +15,7 @@
   },
   {
    "at": "action#2",
-   "text": "Asking it to add a task for the launch post."
+   "text": "I'm asking it what tasks are on the board right now."
   },
   {
    "at": "sent",
@@ -23,7 +23,7 @@
   },
   {
    "at": "result",
-   "text": "So the board itself shows up fine, that part works, but uh, the agent doesn't really go by what's on the board."
+   "text": "So the board itself shows up fine, but uh, the answer doesn't go by what's actually on the board."
   },
   {
    "at": "+",

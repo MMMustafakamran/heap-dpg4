@@ -119,7 +119,7 @@ export const PAGES = definePages([
     extraTabs: [
       { filePath: 'MyCopilotApp/pages/rendering-in-app/App.tsx', startLine: 1, endLine: 24 },
     ],
-    prompt: 'Add a task called "Write the launch post".',
+    prompt: 'What tasks are on the board right now?', // a question the agent can only answer from the board state (finding #17)
   },
   {
     id: 'state-streaming', name: 'State Streaming', videoName: 'StateStreaming',

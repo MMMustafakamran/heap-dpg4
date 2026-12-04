@@ -77,11 +77,10 @@
     "expect": "• "
   },
   "rendering-in-app": {
-    "prompt": "Add a task called Write the launch post",
+    "prompt": "What tasks are on the board right now?",
     "tap": "↑",
     "input": "last",
     "hideKeyboardBeforeSend": true,
-    "expect": "Write the launch post",
     "before": [
       {
         "waitfor": "Ask the assistant",

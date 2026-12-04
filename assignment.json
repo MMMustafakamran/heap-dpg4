@@ -523,7 +523,7 @@
     ],
     "note": [
      "board state renders on screen",
-     "agent does not answer from the board state",
+     "asked what tasks are on the board,the answer doesnt go by the board",
      "no deep agents state setup on the page"
     ]
    }
@@ -740,7 +740,8 @@
     ],
     "note": [
      "slot buttons should book a call and resume the run",
-     "no backend agent on the page for interrupt headless"
+     "the slots do show up,but tapping one books nothing and the run doesnt go on",
+     "no backend agent on the page for interrupt headless,u have to write ur own"
     ]
    }
   },
