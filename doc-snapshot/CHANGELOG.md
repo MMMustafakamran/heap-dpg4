@@ -2,6 +2,11 @@
 
 What each `drift.mjs --sync` took into the snapshot (newest first).
 
+## 2026-12-04 (human-in-the-loop/governed-actions, shared-state/streaming)
+
+- shared-state/streaming: LOW prose (+2 / -2)
+- human-in-the-loop/governed-actions: LOW prose (+1 / -1)
+
 ## 2026-12-02 (generative-ui)
 
 - generative-ui: NEW new (+26 / -0)

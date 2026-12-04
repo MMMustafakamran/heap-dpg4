@@ -1,0 +1,9 @@
+{
+ "text": "The approval card does show up, so the main bit works, but the interrupt example on the page is LangChain Python server code, not Deep Agents.",
+ "model": "s2.1-pro-free",
+ "refSha256": "2c9d0ecf4608feacc07c88e869cd4dec601481306a939b7be92fc1bff521a727",
+ "duration": 10.403,
+ "file": "1f28109291b9d8fe80ef721a6b401508.mp3",
+ "clip": "DEEPAGENTS-rn-17-GovernedActions",
+ "at": "result"
+}

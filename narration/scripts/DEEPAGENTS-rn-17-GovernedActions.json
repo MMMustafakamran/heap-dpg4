@@ -23,7 +23,7 @@
   },
   {
    "at": "result",
-   "text": "The approval card does show up, so the main bit works, but the interrupt example on the page is LangGraph server code, not Deep Agents."
+   "text": "The approval card does show up, so the main bit works, but the interrupt example on the page is LangChain Python server code, not Deep Agents."
   },
   {
    "at": "+",

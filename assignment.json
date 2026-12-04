@@ -758,7 +758,7 @@
     14
    ],
    "notes": [
-    "Issue: works with useHumanInTheLoop; the interrupt server example is LangGraph code."
+    "Issue: works with useHumanInTheLoop; the interrupt server example is LangChain Python code."
    ],
    "block": null,
    "review": {
@@ -781,13 +781,13 @@
     "level": 2,
     "evidence": [
      {
-      "text": "In a LangGraph Python agent, the tool calls `interrupt()` with the action and checks the resume value:",
-      "caption": "Server example is LangGraph, not Deep Agents (FINDINGS.md #14)"
+      "text": "In a LangChain Python agent, the tool calls `interrupt()` with the action and checks the resume value:",
+      "caption": "Server example is LangChain Python, not Deep Agents (FINDINGS.md #14)"
      }
     ],
     "note": [
      "approval card works with useHumanInTheLoop",
-     "interrupt path only has langgraph python server code"
+     "interrupt path only has langchain python server code"
     ]
    }
   },

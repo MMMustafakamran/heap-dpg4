@@ -96,7 +96,7 @@ Stack: `@copilotkit/react-native` 1.90.2, `@copilotkit/runtime` 1.90.2, `@ag-ui/
 
 **Dev blockers**
 
-**#14** Already reported. The interrupt path's only agent is LangGraph Python; the page is run with its `useHumanInTheLoop` path on the quickstart agent. The server example is LangGraph Python (`from langchain_core.tools import tool`), not Deep Agents.
+**#14** Already reported. The interrupt path's only agent is LangChain Python ("In a LangChain Python agent"; said "LangGraph" until the 2026-12-04 doc rename); the page is run with its `useHumanInTheLoop` path on the quickstart agent. The server example is LangChain Python (`from langchain_core.tools import tool`), not Deep Agents.
 
 ### [Sub-agents](https://docs.copilotkit.ai/react-native/deepagents/multi-agent/subagents)
 
