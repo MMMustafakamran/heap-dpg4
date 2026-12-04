@@ -49,6 +49,128 @@ export type PromptCfg = {
   /** the page's result is the screen going back to how it started (no new text): skip the "never replied" check; its `required` steps check the result */ sameScreenAtEnd?: boolean;
 };
 
+/**
+ * HARNESS (recorder): screen texts that can count as the agent's reply. Run 47351624680 (2026-12-04): the
+ * `reply` checkpoint passed on "Type a message..." alone. The baseline is taken while the prompt sits in the
+ * composer, so once Send clears it uiautomator reports the empty EditText's placeholder as its text, which
+ * looked new. A text field's own text (placeholder, hint or what was typed) is never a reply, and neither are
+ * the dev build's overlays (LogBox warning toast and its count badge, the Fast Refresh banner).
+ */
+const DEV_OVERLAY = /^(!|\d{1,3}|!, Open debugger to view warnings\.?|Open debugger to view warnings\.?|Dismiss|Fast Refresh disconnected.*)$/i;
+export function replyTexts(nodes: UiNode[]): string[] {
+  return texts(nodes.filter((n) => !n.cls.endsWith('EditText'))).filter((t) => !DEV_OVERLAY.test(t.trim()));
+}
+
+/**
+ * HARNESS (recorder): where to tap a button so the dev LogBox toast's container doesn't take the tap. Run 47359588563
+ * (2026-12-04, Multimodal): the debug app lost Metro while the system picker was open ("Cannot connect to Metro"), so a
+ * yellow LogBox warning toast came back with the app. Its container (RN 0.88 `LogBoxNotificationContainer`, a
+ * `SafeAreaView` styled `pointerEvents: 'box-none'`) is a native `ReactSafeAreaView` on Android, a plain ViewGroup that
+ * isn't a `ReactPointerEventsView`, so `TouchTargetHelper` treats it as `auto` and it becomes the JS touch target over
+ * its whole box (y 519-620 on CI's 320x640 screen). The doc's Send `Pressable` sat inside that box: every tap was
+ * swallowed (the EditText still focused, it gets native touch dispatch). The toast is left on screen as it is; the tap
+ * goes to a strip of the button the container doesn't cover. Returns null when nothing overlaps (tap the center).
+ */
+const LOGBOX_TOAST = /^(!, )?Open debugger to view (warnings|errors)\.?$/i;
+export function tapPointClearOfLogBox(nodes: UiNode[], btn: UiNode): { at: [number, number]; box: UiNode['bounds'] } | null {
+  const toast = nodes.find((n) => LOGBOX_TOAST.test((n.desc || n.text).trim()));
+  if (!toast) return null;
+  const w = deviceSize(nodes).w;
+  const [tx1, ty1, tx2, ty2] = toast.bounds;
+  // The container: the largest box around the toast that is not a full-width app view.
+  const boxes = nodes.map((n) => n.bounds).filter(([x1, y1, x2, y2]) =>
+    x1 <= tx1 && y1 <= ty1 && x2 >= tx2 && y2 >= ty2 && !(x1 <= 0 && x2 >= w));
+  const box = boxes.sort((a, b) => (b[2] - b[0]) * (b[3] - b[1]) - (a[2] - a[0]) * (a[3] - a[1]))[0] ?? toast.bounds;
+  const [bx1, by1, bx2, by2] = btn.bounds;
+  const [cx, cy] = center(btn);
+  const inside = (x: number, y: number) => x >= box[0] && x <= box[2] && y >= box[1] && y <= box[3];
+  if (!inside(cx, cy)) return null;
+  const mid = (a: number, b: number) => Math.round((a + b) / 2);
+  // Strips of the button outside the box, 1 px in from both edges: below, right, above, left.
+  const strips: [number, number][] = [];
+  if (by2 - 1 > box[3] + 1) strips.push([cx, mid(box[3] + 1, by2 - 1)]);
+  if (bx2 - 1 > box[2] + 1) strips.push([mid(box[2] + 1, bx2 - 1), cy]);
+  if (by1 + 1 < box[1] - 1) strips.push([cx, mid(by1 + 1, box[1] - 1)]);
+  if (bx1 + 1 < box[0] - 1) strips.push([mid(bx1 + 1, box[0] - 1), cy]);
+  return strips.length ? { at: strips[0], box } : null;
+}
+
+/**
+ * HARNESS (recorder): the dev build's "Fast Refresh disconnected. Reload app to reconnect. [Dismiss ×]" banner. Run
+ * 47365886912 (2026-12-04, Multimodal): Metro dropped while the system picker was open and the banner came back over
+ * the top of the chat, half-hiding the agent's reply. It is the debug build's own Metro notice (RN DevLoadingView),
+ * not the page's code, so its own Dismiss button is tapped. The LogBox warning toast is left alone. The banner is a
+ * PopupWindow: when uiautomator's dump doesn't include it, its window frame comes from `dumpsys window` and the tap
+ * goes to the Dismiss button's spot on its right side. Returns true when a tap was made.
+ */
+const FAST_REFRESH = /^Fast Refresh disconnected/i;
+function fastRefreshPopup(): [number, number, number, number] | null {
+  let out = '';
+  try { out = sh('dumpsys window windows'); } catch { return null; }
+  const blocks = out.split(/\n(?=\s*Window #\d+)/);
+  for (const b of blocks) {
+    if (!/PopupWindow/.test(b.split('\n')[0] ?? '') || !/com\.mycopilotapp/.test(b)) continue;
+    if (/mHasSurface=false|isOnScreen=false|mViewVisibility=0x8/.test(b)) continue;
+    const m = b.match(/\bframe=\[(-?\d+),(-?\d+)\]\[(-?\d+),(-?\d+)\]/i);
+    if (m) return [+m[1], +m[2], +m[3], +m[4]];
+  }
+  return null;
+}
+export function fastRefreshDismissNode(nodes: UiNode[]): UiNode | undefined {
+  const banner = nodes.find((n) => FAST_REFRESH.test((n.text || n.desc).trim()));
+  if (!banner) return undefined;
+  const [, by1, , by2] = banner.bounds;
+  // The Dismiss button sits beside the message on the same row (or a parent of the message spans both).
+  return nodes.find((n) => /^Dismiss\b/i.test((n.text || n.desc).trim()) && n.bounds[2] > n.bounds[0]
+    && n.bounds[3] >= by1 - 30 && n.bounds[1] <= by2 + 30);
+}
+async function dismissFastRefreshBanner(page: Page | null, when: string): Promise<boolean> {
+  const nodes = dump().nodes;
+  const { w, h } = deviceSize(nodes);
+  const btn = fastRefreshDismissNode(nodes);
+  if (btn) {
+    await tapNode(page, btn, 'Dismiss (Fast Refresh banner)', w, h);
+    log(`Fast Refresh banner ${when}`, `dismissed (button ${btn.bounds.join(',')})`);
+    await sleep(1200);
+    return true;
+  }
+  if (nodes.some((n) => FAST_REFRESH.test((n.text || n.desc).trim()))) {
+    log(`Fast Refresh banner ${when}`, 'banner text without a Dismiss node');
+    return false;
+  }
+  const f = fastRefreshPopup();
+  // Only a banner-shaped popup at the top of the screen (the picker and other popups are left alone).
+  if (!f || f[1] > h * 0.25 || f[3] - f[1] <= 0 || f[3] - f[1] > h * 0.2 || f[2] - f[0] < w * 0.8) return false;
+  const at: [number, number] = [Math.round(f[0] + (f[2] - f[0]) * 0.835), Math.round((f[1] + f[3]) / 2)];
+  await tapNode(page, { cls: '', text: 'Dismiss', desc: '', bounds: f } as UiNode, 'Dismiss (Fast Refresh banner)', w, h, at);
+  log(`Fast Refresh banner ${when}`, `dismissed (popup ${f.join(',')}, tap ${at.join(',')})`);
+  await sleep(1200);
+  return true;
+}
+/**
+ * HARNESS (recorder): after the banner is gone, make sure the agent's reply is on screen in full: when a new text
+ * node is cut off at the top edge or runs below the composer, the chat is scrolled (up to twice) to show it.
+ */
+async function revealReply(baseline: string[], prompt: string | undefined): Promise<void> {
+  for (let k = 0; k < 2; k++) {
+    const nodes = dump().nodes;
+    const { w, h } = deviceSize(nodes);
+    const input = nodes.find((n) => n.cls.endsWith('EditText'));
+    const bottom = input ? input.bounds[1] : h;
+    const fresh = nodes.filter((n) => !n.cls.endsWith('EditText') && n.bounds[2] > n.bounds[0]
+      && !!n.text && !DEV_OVERLAY.test(n.text.trim()) && !baseline.includes(n.text) && n.text !== prompt
+      && !/^(Send|↑|Stop|Replying\.\.\.)$/.test(n.text)); // the composer's own buttons, as in the reply check
+    const above = fresh.find((n) => n.bounds[1] <= 0); // uiautomator clips bounds to the screen: top 0 = cut off above
+    const below = !above && fresh.find((n) => n.bounds[3] > bottom + 2);
+    if (!above && !below) { if (k) log('reply on screen after scroll'); return; }
+    const x = Math.round(w / 2);
+    const [y1, y2] = above ? [Math.round(h * 0.3), Math.round(h * 0.6)] : [Math.round(h * 0.6), Math.round(h * 0.3)];
+    sh(`input swipe ${x} ${y1} ${x} ${y2} 600`);
+    log('swipe', `reveal reply (${above ? 'clipped at the top' : 'below the composer'}, node ${((above || below) as UiNode).bounds.join(',')})`);
+    await sleep(1500);
+  }
+}
+
 /** Probe only (PROBE_SHOT_DIR set by tools/probe-android.mts): a device screenshot and the node list at a step. */
 function shot(name: string, nodes?: UiNode[]): void {
   const dir = process.env.PROBE_SHOT_DIR;
@@ -108,8 +230,8 @@ async function toViewport(page: Page, x: number, y: number, devW: number, devH: 
 }
 
 /** Glide to a node on the mirrored screen and click (visual only, takes only), then tap it on the device. */
-async function tapNode(page: Page | null, node: UiNode, what: string, devW: number, devH: number): Promise<void> {
-  const [x, y] = center(node);
+async function tapNode(page: Page | null, node: UiNode, what: string, devW: number, devH: number, at?: [number, number]): Promise<void> {
+  const [x, y] = at ?? center(node);
   if (page) {
     mark('click', what);
     const pt = await toViewport(page, x, y, devW, devH);
@@ -279,9 +401,13 @@ export async function runAndroidChat(page: Page | null, config: Pick<PageRecordC
         screen = dump();
         const label = cfg.tap!;
         const btn = byLabel(screen.nodes, label) ?? byLabel(screen.nodes, label === 'Send' ? '↑' : 'Send');
-        baseline = texts(screen.nodes); // a fast reply can land within the wait below
+        // A fast reply can land within the wait below. Composer and dev overlay texts are left out (replyTexts),
+        // so the cleared composer's placeholder never reads as a reply.
+        baseline = replyTexts(screen.nodes);
         shot('pre-send', screen.nodes);
-        if (btn) await tapNode(page, btn, `send (${label})`, w, h);
+        const clear = btn ? tapPointClearOfLogBox(screen.nodes, btn) : null;
+        if (btn && clear) log('LogBox toast container over the send button, tap outside it', `box ${clear.box.join(',')} button ${btn.bounds.join(',')} at ${clear.at.join(',')}`);
+        if (btn) await tapNode(page, btn, `send (${label})`, w, h, clear?.at);
         else { sh('input keyevent 66'); log('key', 'enter (no send button)'); }
         sent = true;
         if (page) { await voiceGate('sent'); mark('sent'); sentMarkAt = Date.now(); }
@@ -292,13 +418,14 @@ export async function runAndroidChat(page: Page | null, config: Pick<PageRecordC
           const now = dump().nodes;
           const b2 = byLabel(now, label);
           if (!b2 || !now.some((n) => n.cls.endsWith('EditText') && n.text === cfg.prompt)) break;
-          const x = Math.round((b2.bounds[0] + b2.bounds[2]) / 2), y = b2.bounds[1] + Math.max(2, Math.round((b2.bounds[3] - b2.bounds[1]) / 4));
+          const c2 = tapPointClearOfLogBox(now, b2); // HARNESS: stay off the LogBox container (see tapPointClearOfLogBox)
+          const [x, y] = c2?.at ?? [Math.round((b2.bounds[0] + b2.bounds[2]) / 2), b2.bounds[1] + Math.max(2, Math.round((b2.bounds[3] - b2.bounds[1]) / 4))];
           tapXY(x, y); log('tap', `send again (${label})`);
           await sleep(3000);
         }
       }
     } else if (cfg.tap && cfg.noInput) {
-      baseline = texts(screen.nodes);
+      baseline = replyTexts(screen.nodes);
       const btn = byLabel(screen.nodes, cfg.tap) ?? (await waitForText(cfg.tap, 90));
       if (btn) {
         await tapNode(page, btn, cfg.tap, w, h); sent = true;
@@ -307,29 +434,63 @@ export async function runAndroidChat(page: Page | null, config: Pick<PageRecordC
       else ctx.fail(`No "${cfg.tap}" button on screen`);
     }
 
-    // Settle: visible text stops changing for settleMs, or the timeout.
-    let last = JSON.stringify(texts(dump().nodes)), stableSince = Date.now();
-    let changed = false, waitingMarked = false;
+    // HARNESS (recorder): poll the screen with short gaps (one uiautomator dump is ~1-2 s on CI) so a reply is seen
+    // within ~2-3 s of showing up (heap-asp4 run 47374899806: the old 3 s poll took the settle baseline after the
+    // reply landed, so `waiting` played over the visible reply and `result` came only after the settle). VOICE §4's
+    // `result` is marked as soon as a fresh reply (replyTexts: no composer/placeholder, no dev overlay, not the prompt,
+    // not in the pre-send baseline) is first seen; `waiting` only while no reply has been seen; the settle (streaming
+    // end), banner dismissal and reveal come after the mark.
+    const freshOf = (nodes: UiNode[]): string[] =>
+      replyTexts(nodes).filter((t) => !baseline.includes(t) && t !== cfg.prompt && !/^(Send|↑|Stop|Replying\.\.\.)$/.test(t));
+    const freshReply = (nodes: UiNode[]): boolean => sent && freshOf(nodes).length > 0;
+    let nodesNow = dump().nodes;
+    let last = JSON.stringify(texts(nodesNow)), stableSince = Date.now();
+    let waitingMarked = false, resultMarked = false, replySeenAt = 0;
+    const onReply = async (): Promise<void> => {
+      if (replySeenAt) return;
+      replySeenAt = Date.now();
+      log('reply first seen on screen', sentMarkAt ? `${replySeenAt - sentMarkAt} ms after the send mark` : '');
+      if (page && sentMarkAt) { await voiceGate('result'); mark('result'); resultMarked = true; }
+    };
+    if (freshReply(nodesNow)) await onReply();
     while (Date.now() - t0 < timeoutMs) {
-      await sleep(3000);
-      const now = JSON.stringify(texts(dump().nodes));
-      if (now !== last) { last = now; stableSince = Date.now(); changed = true; }
-      else if (Date.now() - stableSince >= settleMs) break;
-      // VOICE §4: one `waiting` mark ~8 s after the send while the screen still looks as it did then.
-      if (page && sentMarkAt && !changed && !waitingMarked && Date.now() - sentMarkAt >= 8000) {
+      // VOICE §4: one `waiting` mark ~8 s after the send, only while no reply has been seen. The gate can wait for
+      // the `sent` line; the screen is checked again after it so `waiting` never plays over a visible reply.
+      if (page && sentMarkAt && !replySeenAt && !waitingMarked && Date.now() - sentMarkAt >= 8000) {
         waitingMarked = true;
-        await voiceGate('waiting'); mark('waiting');
+        await voiceGate('waiting');
+        nodesNow = dump().nodes;
+        if (freshReply(nodesNow)) await onReply();
+        else mark('waiting');
+      } else {
+        await sleep(replySeenAt ? 1500 : 400);
+        nodesNow = dump().nodes;
+        if (freshReply(nodesNow)) await onReply();
       }
+      const now = JSON.stringify(texts(nodesNow));
+      if (now !== last) { last = now; stableSince = Date.now(); }
+      // Settle: visible text stops changing for settleMs (after a reply: until streaming ends), or the timeout.
+      else if (Date.now() - stableSince >= settleMs) break;
     }
-    // VOICE §4: the reply is judged here (the screen settled or the timeout ran out): the `result` line.
-    if (page && sentMarkAt) { await voiceGate('result'); mark('result'); }
+    // HARNESS (recorder): the Fast Refresh banner can come back while the reply streams; dismiss it and make sure
+    // the reply is fully on screen (dismissFastRefreshBanner, revealReply).
+    if (sent) { await dismissFastRefreshBanner(page, 'after the reply'); await revealReply(baseline, cfg.prompt); }
+    // VOICE §4: no reply seen before the screen settled or the timeout ran out: the `result` line is judged here.
+    if (page && sentMarkAt && !resultMarked) { await voiceGate('result'); mark('result'); }
 
-    for (const step of cfg.then ?? []) await runStep(page, step, ctx);
+    // HARNESS (recorder): follow-up steps are skipped when nothing new came after the prompt, so a failed take
+    // doesn't sit on a still screen for minutes waiting for a card that never comes. Pages whose
+    // result is the screen going back to how it started (sameScreenAtEnd) always run them (their `required` steps check it).
+    const repliedYet = !sent || !!cfg.sameScreenAtEnd || freshReply(dump().nodes);
+    if (cfg.then?.length && !repliedYet) log('no reply after the prompt', 'skip then-steps');
+    else for (const step of cfg.then ?? []) await runStep(page, step, ctx);
 
-    const finalTexts = texts(dump().nodes);
+    if (sent && await dismissFastRefreshBanner(page, 'before the final check')) await revealReply(baseline, cfg.prompt);
+    const finalNodes = dump().nodes;
+    const finalTexts = texts(finalNodes);
     const alive = appAlive();
     const red = finalTexts.filter(isRedbox);
-    const fresh = finalTexts.filter((t) => !baseline.includes(t) && t !== cfg.prompt && !/^(Send|↑|Stop|Replying\.\.\.)$/.test(t));
+    const fresh = freshOf(finalNodes);
     // A system dialog from the keyboard ("Allow Gboard to record audio?") means the Send tap landed on the
     // keyboard's mic key, not the app: the prompt was never sent. Harness trouble, never a reply.
     const imeDialog = finalTexts.find((t) => /^Allow .+ to record audio\?$/i.test(t));
@@ -344,7 +505,14 @@ export async function runAndroidChat(page: Page | null, config: Pick<PageRecordC
     if (red.length) { if (page) mark('error', red[0]); ctx.fail(`Red box on screen: ${red.slice(0, 3).join(' | ')}`); }
     if (sent) {
       void checkpoint('reply', 'new text on screen after the prompt', () => fresh.join(' | ').slice(0, 300) || null);
-      if (!fresh.length && !red.length && !imeDialog && !cfg.sameScreenAtEnd) ctx.fail('The agent never replied (screen unchanged after sending the prompt)');
+      // HARNESS (recorder): the prompt still in the composer means the Send tap never went through (no request
+      // left the app), which is a different verdict from "the agent never replied"; check the take before filing it.
+      const stuck = !!cfg.prompt && !cfg.noInput && finalNodes.some((n) => n.cls.endsWith('EditText') && n.text === cfg.prompt);
+      if (!fresh.length && !red.length && !imeDialog && !cfg.sameScreenAtEnd) {
+        ctx.fail(stuck
+          ? 'The Send tap never went through (the prompt is still in the composer, no request was sent)'
+          : 'The agent never replied (screen unchanged after sending the prompt)');
+      }
     }
     if (cfg.expect && sent && !red.length) {
       const hit = finalTexts.some((t) => t.toLowerCase().includes(cfg.expect!.toLowerCase()));
