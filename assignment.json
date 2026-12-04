@@ -781,7 +781,7 @@
     "level": 2,
     "evidence": [
      {
-      "text": "In a LangChain Python agent, the tool calls `interrupt()` with the action and checks the resume value:",
+      "text": "In a LangChain Python agent, the tool calls interrupt() with the action and checks the resume value:",
       "caption": "Server example is LangChain Python, not Deep Agents (FINDINGS.md #14)"
      }
     ],
